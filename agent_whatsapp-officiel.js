@@ -643,12 +643,89 @@ async function markMessageAsRead(messageId) {
     } catch (e) {}
 }
 
+/* ============================================================================
+   6B. TÉLÉCHARGEMENT & TRANSCRIPTION DES MESSAGES VOCAUX WHATSAPP VIA GEMINI
+============================================================================ */
+async function downloadWhatsAppAudio(mediaId) {
+    if (!WHATSAPP_TOKEN || !mediaId) return null;
+    try {
+        // 1. Récupération de l'URL de téléchargement sécurisée du média auprès de Meta
+        const metaResp = await fetch(`https://graph.facebook.com/${GRAPH_API_VERSION}/${mediaId}`, {
+            headers: { "Authorization": `Bearer ${WHATSAPP_TOKEN}` }
+        });
+        if (!metaResp.ok) return null;
+        const metaJson = await metaResp.json();
+        if (!metaJson.url) return null;
+
+        // 2. Téléchargement du fichier audio binaire (.ogg / opus)
+        const fileResp = await fetch(metaJson.url, {
+            headers: { "Authorization": `Bearer ${WHATSAPP_TOKEN}` }
+        });
+        if (!fileResp.ok) return null;
+
+        const arrayBuffer = await fileResp.arrayBuffer();
+        const base64Audio = Buffer.from(arrayBuffer).toString("base64");
+        const mimeType = (metaJson.mime_type || "audio/ogg").split(";")[0].trim();
+
+        return { base64Audio, mimeType };
+    } catch (err) {
+        console.error("[Erreur téléchargement vocal Meta]", err.message);
+        return null;
+    }
+}
+
+async function transcribeWhatsAppVoice(mediaId) {
+    if (!GEMINI_API_KEY) return null;
+    const audioData = await downloadWhatsAppAudio(mediaId);
+    if (!audioData) return null;
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+
+    try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
+        const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [
+                        {
+                            text: "Transcris mot pour mot en français ce message vocal d'un vendeur moto/scooter qui demande une cotation de reprise (marque, modèle, année, kilométrage, packs, frais). Renvoie uniquement la transcription brute, sans commentaire."
+                        },
+                        {
+                            inline_data: {
+                                mime_type: audioData.mimeType,
+                                data: audioData.base64Audio
+                            }
+                        }
+                    ]
+                }]
+            }),
+            signal: controller.signal
+        });
+        clearTimeout(timeout);
+
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        const transcript = (data?.candidates?.[0]?.content?.parts || [])
+            .map((p) => p.text || "")
+            .join(" ")
+            .trim();
+        return transcript || null;
+    } catch (err) {
+        clearTimeout(timeout);
+        console.error("[Erreur transcription Gemini]", err.message);
+        return null;
+    }
+}
+
 async function handleIncomingMessage(msg) {
     const msgId = msg?.id;
     const fromPhone = (msg?.from || "").replace(/\D/g, "");
-    const textBody = (msg?.text?.body || "").trim();
+    const msgType = msg?.type;
 
-    if (!msgId || !fromPhone || !textBody) return;
+    if (!msgId || !fromPhone) return;
     if (processedMessageIds.has(msgId)) return;
     processedMessageIds.add(msgId);
     if (processedMessageIds.size > 1000) {
@@ -662,6 +739,34 @@ async function handleIncomingMessage(msg) {
 
     await markMessageAsRead(msgId);
 
+    let textBody = "";
+    let isVoice = false;
+
+    if (msgType === "text") {
+        textBody = (msg?.text?.body || "").trim();
+    } else if (msgType === "audio") {
+        isVoice = true;
+        if (!GEMINI_API_KEY) {
+            await sendMetaWhatsAppMessage(
+                fromPhone,
+                "🎙️ Pour utiliser les messages vocaux, ajoutez la variable *GEMINI_API_KEY* dans Render (aistudio.google.com)."
+            );
+            return;
+        }
+        const mediaId = msg?.audio?.id;
+        const transcript = await transcribeWhatsAppVoice(mediaId);
+        if (!transcript) {
+            await sendMetaWhatsAppMessage(
+                fromPhone,
+                "🎙️ Désolé, je n'ai pas réussi à entendre ce message vocal. Pouvez-vous répéter ou l'écrire ?"
+            );
+            return;
+        }
+        textBody = transcript;
+    }
+
+    if (!textBody) return;
+
     const session = getSession(fromPhone);
     const reply = await askConversationalBot(session, textBody);
 
@@ -671,7 +776,11 @@ async function handleIncomingMessage(msg) {
         session.history = session.history.slice(-12);
     }
 
-    await sendMetaWhatsAppMessage(fromPhone, reply);
+    const finalReply = isVoice
+        ? `🎙️ _« ${textBody} »_\n\n${reply}`
+        : reply;
+
+    await sendMetaWhatsAppMessage(fromPhone, finalReply);
 }
 
 /* ============================================================================
@@ -722,7 +831,7 @@ const server = http.createServer((req, res) => {
                     for (const change of changes) {
                         const messages = change?.value?.messages || [];
                         for (const msg of messages) {
-                            if (msg.type === "text") {
+                            if (msg.type === "text" || msg.type === "audio") {
                                 handleIncomingMessage(msg).catch((err) => {
                                     console.error("Erreur chatbot :", err);
                                 });
