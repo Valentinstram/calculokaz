@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valo Bike — Estimation &amp; Reprise Moto • ByStram</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kaushan+Script&display=swap" rel="stylesheet">
+    <style>
+        .font-stram { font-family: 'Kaushan Script', cursive; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #070709;
+            background-image:
+                radial-gradient(circle at 12% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.03) 0%, transparent 35%);
+            -webkit-tap-highlight-color: transparent;
+        }
+        body.client-mode-active .margin-sensitive { display: none !important; }
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0b0e; }
+        ::-webkit-scrollbar-thumb { background: #323746; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #23232d;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ef4444;
+            border: 2px solid #fff;
+            box-shadow: 0 0 10px rgba(220, 38, 38, 0.6);
+            cursor: pointer;
+        }
+        @media (max-width: 640px) {
+            input, select { font-size: 16px !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col antialiased overflow-x-hidden">
+
+    <!-- EN-TÊTE : Logos officiels Valo Bike & by Stram -->
+    <header class="bg-black border-b-2 border-red-600 sticky top-0 z-40 shadow-lg shadow-red-900/20">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+            <a href="#" class="flex items-center gap-3 shrink-0" aria-label="Valo Bike — Estimation & Reprise Moto">
+                <img
+                    src="https://raw.githubusercontent.com/Valentinstram/calculokaz/main/logo%20valo%20bike%20v2.jpeg"
+                    alt="VALO BIKE — Estimation & Reprise Moto"
+                    class="h-12 sm:h-14 md:h-16 w-auto max-w-[68vw] sm:max-w-[380px] object-contain select-none shrink-0 mix-blend-screen"
+                >
+            </a>
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <img
+                    src="https://raw.githubusercontent.com/Valentinstram/calculokaz/main/logo%20by%20stram.jpeg"
+                    alt="by Stram"
+                    class="h-8 sm:h-9 w-auto object-contain select-none shrink-0 mix-blend-screen"
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+            <!-- COLONNE GAUCHE (5 colonnes) -->
+            <div class="lg:col-span-5 space-y-4 sm:space-y-5">
+
+                <!-- 1. VÉHICULE À REPRENDRE -->
+                <section class="bg-[#101216] border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                            <span class="inline-flex items-center justify-center w-6 h-5 rounded bg-red-600 text-[11px] font-black">1</span>
+                            Véhicule à reprendre
+                        </h2>
+                        <button type="button" id="btnResetForm" class="text-xs font-semibold text-zinc-400 hover:text-red-400 transition cursor-pointer">
+                            Réinitialiser
+                        </button>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <!-- Marque -->
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5" for="inputMarque">Marque</label>
+                            <input type="text" id="inputMarque" list="datalistMarques" placeholder="Ex : BMW, Piaggio, Yamaha, Honda..."
+                                class="w-full bg-[#0a0b0e] border border-zinc-800 focus:border-red-600 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white outline-none transition">
+                            <datalist id="datalistMarques"></datalist>
+                            <div class="flex flex-wrap gap-1.5 mt-2" id="quickBrandChips">
+                                <button type="button" data-brand="BMW" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">BMW</button>
+                                <button type="button" data-brand="Piaggio" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Piaggio</button>
+                                <button type="button" data-brand="Vespa" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Vespa</button>
+                                <button type="button" data-brand="Yamaha" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Yamaha</button>
+                                <button type="button" data-brand="Honda" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Honda</button>
+                                <button type="button" data-brand="Triumph" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Triumph</button>
+                                <button type="button" data-brand="Ducati" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Ducati</button>
+                                <button type="button" data-brand="Kawasaki" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Kawasaki</button>
+                                <button type="button" data-brand="Suzuki" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Suzuki</button>
+                                <button type="button" data-brand="KTM" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">KTM</button>
+                            </div>
+                        </div>
+
+                        <!-- Modèle -->
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5" for="inputModele">Modèle (1991 – 2026)</label>
+                            <input type="text" id="inputModele" list="datalistModeles" placeholder="Sélectionnez une marque ou saisissez le modèle..."
+                                class="w-full bg-[#0a0b0e] border border-zinc-800 focus:border-red-600 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white outline-none transition">
+                            <datalist id="datalistModeles"></datalist>
+                            <div class="flex flex-wrap gap-1.5 mt-2 max-h-24 overflow-y-auto pr-1" id="quickModelChips"></div>
+                        </div>
+
+                        <!-- Année (35 dernières années : 1991-2026) & Kilométrage -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5" for="inputAnnee">Année (1991–2026)</label>
+                                <input type="number" id="inputAnnee" min="1991" max="2026" placeholder="2022"
+                                    class="w-full bg-[#0a0b0e] border border-zinc-800 focus:border-red-600 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5" for="inputKm">Kilométrage</label>
+                                <div class="relative">
+                                    <input type="number" id="inputKm" min="0" step="500" placeholder="15000"
+                                        class="w-full bg-[#0a0b0e] border border-zinc-800 focus:border-red-600 rounded-xl pl-3.5 pr-9 py-2.5 text-sm font-semibold text-white outline-none transition">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-zinc-500">km</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PACKS INTELLIGENTS -->
+                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-3">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                                    Packs &amp; Équipements <span id="packsBrandHint" class="text-red-400"></span>
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <span id="packsBadgeDelta" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">+0 €</span>
+                                    <button type="button" id="btnFullPacks" class="hidden text-[11px] font-bold text-red-400 hover:text-red-300 transition cursor-pointer">Full Packs</button>
+                                </div>
+                            </div>
+                            <div id="packsChipsGrid" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Boutons d'action -->
+                        <div class="space-y-2 pt-1">
+                            <button type="button" id="btnEstimer"
+                                class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white text-sm font-extrabold shadow-lg shadow-red-900/40 transition cursor-pointer">
+                                Estimer le prix de reprise
+                            </button>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <a id="linkOfficielTop" href="https://www.lofficielducycle.com/cotes/recherche" target="_blank" rel="noopener noreferrer"
+                                    class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#190e10] hover:bg-red-950/60 border border-red-700/60 text-red-200 text-xs font-bold transition">
+                                    Cote Officielle ↗
+                                </a>
+                                <a id="linkLbcTop" href="https://www.leboncoin.fr/recherche?category=3&search_in=subject&sort=price&order=asc" target="_blank" rel="noopener noreferrer"
+                                    class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#18100a] hover:bg-orange-950/60 border border-orange-500/50 text-orange-200 text-xs font-bold transition">
+                                    Leboncoin (Prix ↑) ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. CONSOMMABLES & RÉVISIONS -->
+                <section class="bg-[#101216] border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                            <span class="inline-flex items-center justify-center w-6 h-5 rounded bg-red-600 text-[11px] font-black">3</span>
+                            Consommables &amp; Révisions
+                        </h2>
+                        <div class="flex items-center gap-2">
+                            <span id="badgeTotalFrais" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">0 €</span>
+                            <button type="button" id="btnResetFrais" class="text-xs font-semibold text-zinc-400 hover:text-red-400 transition cursor-pointer">0 €</button>
+                        </div>
+                    </div>
+
+                    <div id="fraisTilesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+                    <div class="grid grid-cols-12 gap-2 mt-3 pt-3 border-t border-zinc-800">
+                        <input type="text" id="customFraisLabel" placeholder="Autre frais (ex: Batterie)"
+                            class="col-span-6 bg-[#0a0b0e] border border-zinc-800 rounded-lg px-2.5 py-2.5 text-xs text-white outline-none focus:border-red-600">
+                        <input type="number" id="customFraisAmount" placeholder="90 €" min="0" step="10"
+                            class="col-span-3 bg-[#0a0b0e] border border-zinc-800 rounded-lg px-2 py-2.5 text-xs text-white text-right outline-none focus:border-red-600">
+                        <button type="button" id="btnAddCustomFrais"
+                            class="col-span-3 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold rounded-lg transition cursor-pointer">
+                            + Ajout
+                        </button>
+                    </div>
+                    <div id="customFraisList" class="flex flex-wrap gap-1.5 mt-2"></div>
+                </section>
+            </div>
+
+            <!-- COLONNE DROITE (7 colonnes) -->
+            <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+
+                <!-- 4. OFFRE DE REPRISE NETTE (HERO) -->
+                <section class="bg-gradient-to-br from-[#1a1215] via-[#111116] to-[#141418] border border-red-600/40 rounded-2xl p-4 sm:p-6 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-800 via-red-500 to-red-800"></div>
+
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                        <div>
+                            <h3 id="heroVehicule" class="text-xl font-black text-white tracking-tight">Prêt pour l'estimation</h3>
+                            <p id="heroSub" class="text-xs text-zinc-400 mt-0.5">Sélectionnez un véhicule à gauche et cliquez sur Estimer</p>
+                        </div>
+                        <button type="button" id="btnToggleClientMode"
+                            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-[11px] sm:text-xs font-bold text-zinc-300 hover:border-red-500 hover:text-white transition cursor-pointer shrink-0">
+                            <span id="labelClientMode">👁 Mode Client</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-[#0a0b0e]/80 border border-zinc-800 rounded-2xl p-4 sm:p-5 text-center mb-4">
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-zinc-400">Offre de reprise nette client</p>
+                        <p id="heroNetPrice" class="text-4xl sm:text-5xl font-black text-white tracking-tight mt-1">—</p>
+                        <div class="mt-2.5 flex justify-center margin-sensitive">
+                            <span id="heroMarginPill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                Marge commerciale : —
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-4 margin-sensitive">
+                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-2.5 text-center">
+                            <p class="text-[10px] font-bold uppercase text-zinc-400">Ouverture</p>
+                            <p id="negoOpenVal" class="text-sm sm:text-base font-extrabold text-zinc-200 mt-0.5">—</p>
+                        </div>
+                        <div class="bg-red-950/25 border border-red-600/50 rounded-xl p-2.5 text-center">
+                            <p class="text-[10px] font-bold uppercase text-red-300">Cible nette</p>
+                            <p id="negoTargetVal" class="text-sm sm:text-base font-extrabold text-white mt-0.5">—</p>
+                        </div>
+                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-2.5 text-center">
+                            <p class="text-[10px] font-bold uppercase text-emerald-400">Plafond max</p>
+                            <p id="negoMaxVal" class="text-sm sm:text-base font-extrabold text-emerald-300 mt-0.5">—</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-3.5 space-y-2 text-xs margin-sensitive mb-4">
+                        <div class="flex justify-between">
+                            <span class="text-zinc-400">Prix revente cible (LBC ajusté)</span>
+                            <span id="bdTargetPrice" class="font-bold text-white">—</span>
+                        </div>
+                        <div id="bdPacksRow" class="hidden flex justify-between text-emerald-400">
+                            <span id="bdPacksLabel">Dont packs</span>
+                            <span id="bdPacksVal" class="font-bold">+ 0 €</span>
+                        </div>
+                        <div class="flex justify-between text-amber-300">
+                            <span id="bdMarginLabel">Marge commerciale déduite</span>
+                            <span id="bdMarginVal" class="font-bold">—</span>
+                        </div>
+                        <div class="flex justify-between text-rose-400">
+                            <span>Consommables &amp; révisions</span>
+                            <span id="bdFraisVal" class="font-bold">0 €</span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-zinc-800 text-sm font-black text-white">
+                            <span>Net à proposer au client</span>
+                            <span id="bdNetVal">—</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btnCopyWhatsapp"
+                        class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white text-xs font-bold transition cursor-pointer">
+                        📋 Copier le récapitulatif (WhatsApp / SMS)
+                    </button>
+                </section>
+
+                <!-- 2A & 2B : MARCHÉ LEBONCOIN + LISTE D'ANNONCES TRIÉES PRIX CROISSANT -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+
+                    <!-- 2A : SYNTHÈSE MARCHÉ LEBONCOIN -->
+                    <section class="bg-[#101216] border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                                <span class="inline-flex items-center justify-center px-1.5 h-5 rounded bg-red-600 text-[10px] font-black">2A</span>
+                                Marché Leboncoin
+                            </h3>
+                            <span id="lbcModePill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Sain</span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-2 text-center">
+                                <p class="text-[10px] font-bold uppercase text-zinc-500">Min</p>
+                                <p id="lbcMinDisplay" class="text-sm font-extrabold text-white mt-0.5">—</p>
+                            </div>
+                            <div class="bg-red-950/20 border border-red-600/50 rounded-xl p-2 text-center">
+                                <p class="text-[10px] font-bold uppercase text-red-300">Moy. Bas</p>
+                                <p id="lbcLowDisplay" class="text-sm font-extrabold text-white mt-0.5">—</p>
+                            </div>
+                            <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-2 text-center">
+                                <p class="text-[10px] font-bold uppercase text-zinc-500">Médiane</p>
+                                <p id="lbcMedDisplay" class="text-sm font-extrabold text-white mt-0.5">—</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-3 mb-3">
+                            <div class="flex justify-between text-[11px] text-zinc-400 mb-2">
+                                <span>Ajuster la moyenne basse LBC</span>
+                                <span id="sliderPctLabel" class="font-bold text-white">0 %</span>
+                            </div>
+                            <input type="range" id="lbcSlider" min="-30" max="30" step="1" value="0">
+                            <div class="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-zinc-800">
+                                <span class="text-[11px] font-bold text-zinc-400">Prix cible (€) :</span>
+                                <input type="number" id="inputLbcDirect" min="0" step="50" placeholder="—"
+                                    class="w-28 bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs font-bold text-white text-right outline-none focus:border-red-600">
+                            </div>
+                        </div>
+
+                        <a id="linkLbcCard" href="https://www.leboncoin.fr/recherche?category=3&search_in=subject&sort=price&order=asc" target="_blank" rel="noopener noreferrer"
+                            class="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#18100a] hover:bg-orange-950/60 border border-orange-500/50 text-orange-200 text-xs font-bold transition">
+                            Ouvrir la recherche filtrée ↗
+                        </a>
+                        <div id="lbcAutoAlert" class="hidden mt-2.5 p-3 rounded-xl bg-red-950/25 border border-red-600/50 text-zinc-200 text-[11px] leading-snug">
+                            <p class="font-extrabold text-red-400">Attention, il n'y a pas d'annonces en ligne pour votre recherche stricte.</p>
+                            <p class="text-zinc-300 mt-0.5">Le lien ci-dessus a été automatiquement élargi (<strong class="text-white">±3 ans / ±25 000 km</strong>).</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-2">
+                            <a id="linkLbcWide" href="https://www.leboncoin.fr/recherche?category=3&search_in=subject&sort=price&order=asc" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 text-[11px] font-semibold transition">
+                                Élargir (±3 ans / ±25k)
+                            </a>
+                            <a id="linkLbcAll" href="https://www.leboncoin.fr/recherche?category=3&search_in=subject&sort=price&order=asc" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 text-[11px] font-semibold transition">
+                                Sans filtre (France)
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- 2B : ANNONCES LEBONCOIN (PRIX CROISSANT) -->
+                    <section class="bg-[#101216] border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col">
+                        <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                                <span class="inline-flex items-center justify-center px-1.5 h-5 rounded bg-orange-600 text-[10px] font-black">2B</span>
+                                Repères LBC (Prix ↑)
+                            </h3>
+                            <span id="adsCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">0 repère</span>
+                        </div>
+                        <div id="lbcAdsList" class="space-y-2 flex-1 max-h-72 overflow-y-auto pr-1">
+                            <p class="text-xs text-zinc-500 text-center py-6">Lancez une estimation pour afficher les repères triés par prix croissant.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- POPUP MODERNE & SOBRE DA VALO BIKE : Aucune annonce en ligne -->
+    <div id="lbcWidenModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="relative overflow-hidden bg-[#101216] border border-zinc-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-red-600/10 border border-red-600/25 text-red-500 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zM10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h4 class="text-sm font-bold text-white tracking-tight">Aucune annonce en ligne</h4>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Critères stricts : année ±1 • km ±10 000</p>
+                    </div>
+                </div>
+                <button type="button" id="btnCloseLbcModal" aria-label="Fermer" class="w-7 h-7 flex items-center justify-center rounded-lg text-zinc-500 hover:text-white hover:bg-zinc-800/80 transition cursor-pointer text-lg leading-none">&times;</button>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-5">
+                Il n'y a pas d'annonces correspondantes en ce moment sur Leboncoin pour cette recherche précise. Souhaitez-vous l'élargir ?
+            </p>
+            <div class="space-y-2.5">
+                <a id="modalLbcWide" href="#" target="_blank" rel="noopener noreferrer"
+                    class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">
+                    Élargir la recherche (±3 ans / ±25k km) ↗
+                </a>
+                <a id="modalLbcAll" href="#" target="_blank" rel="noopener noreferrer"
+                    class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-semibold transition">
+                    Sans filtre (Toute la France) ↗
+                </a>
+                <button type="button" id="btnCancelLbcModal"
+                    class="w-full flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-zinc-800/80 hover:border-zinc-700 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer mt-1">
+                    ← Revenir à la recherche
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <script>
+        /* =========================================================
+           1. RÉFÉRENTIEL MARCHÉ ÉLARGI (1991 – 2026)
+              Format : [Marque, Modèle, AnnéeRéf, KmRéf, MoyBasLBC, MédianeLBC]
+        ========================================================= */
+        const INTERNAL_BENCHMARKS = [
+            // PIAGGIO
+            ["Piaggio", "MP3 530 Exclusive", 2024, 6500, 8600, 9400],
+            ["Piaggio", "MP3 500 HPE", 2021, 16000, 5200, 5900],
+            ["Piaggio", "MP3 500 LT", 2014, 32000, 2900, 3400],
+            ["Piaggio", "MP3 400 HPE", 2022, 14000, 5400, 6100],
+            ["Piaggio", "MP3 400 LT", 2010, 35000, 2100, 2600],
+            ["Piaggio", "MP3 350", 2020, 18000, 3900, 4500],
+            ["Piaggio", "MP3 300 HPE", 2022, 14000, 3950, 4550],
+            ["Piaggio", "MP3 300 LT", 2015, 28000, 2400, 2900],
+            ["Piaggio", "MP3 125", 2010, 26000, 1500, 1900],
+            ["Piaggio", "Beverly 400", 2022, 12000, 4100, 4700],
+            ["Piaggio", "Beverly 350", 2017, 20000, 2800, 3300],
+            ["Piaggio", "Beverly 300", 2021, 15000, 3100, 3600],
+            ["Piaggio", "Beverly 125", 2012, 22000, 1300, 1650],
+            ["Piaggio", "Medley 125", 2022, 11000, 2050, 2450],
+            ["Piaggio", "Liberty 125", 2022, 10000, 1750, 2100],
+            ["Piaggio", "X8 125", 2007, 28000, 850, 1100],
+            ["Piaggio", "X9 125", 2005, 32000, 750, 1000],
+            ["Piaggio", "X-Evo 125", 2011, 26000, 1100, 1400],
+            ["Piaggio", "Typhoon 50", 2016, 12000, 1100, 1350],
+            ["Piaggio", "Zip 50", 2018, 9000, 1150, 1400],
+            // VESPA
+            ["Vespa", "GTS 310", 2025, 3500, 5800, 6350],
+            ["Vespa", "GTS 300", 2022, 11000, 4400, 5000],
+            ["Vespa", "GTS 300", 2012, 24000, 2600, 3100],
+            ["Vespa", "GTS 125", 2022, 10000, 3700, 4300],
+            ["Vespa", "GTS 125", 2010, 22000, 2200, 2650],
+            ["Vespa", "Primavera 125", 2022, 9500, 2800, 3300],
+            ["Vespa", "Primavera 50", 2020, 8000, 2100, 2500],
+            ["Vespa", "Sprint 125", 2022, 10000, 2950, 3450],
+            ["Vespa", "LX 125", 2009, 18000, 1800, 2200],
+            ["Vespa", "PX 125", 2005, 16000, 2700, 3200],
+            ["Vespa", "PX 200", 1998, 22000, 3400, 4100],
+            ["Vespa", "ET4 125", 2002, 22000, 1200, 1500],
+            // YAMAHA
+            ["Yamaha", "T-MAX 560", 2022, 18000, 8900, 9900],
+            ["Yamaha", "T-MAX 530", 2020, 35000, 6450, 7150],
+            ["Yamaha", "T-MAX 530", 2014, 38000, 4500, 5200],
+            ["Yamaha", "T-MAX 500", 2008, 42000, 3100, 3700],
+            ["Yamaha", "T-MAX 500", 2003, 48000, 2100, 2600],
+            ["Yamaha", "X-MAX 400", 2018, 22000, 3400, 3950],
+            ["Yamaha", "X-MAX 300", 2022, 14000, 4350, 4950],
+            ["Yamaha", "X-MAX 125", 2022, 14000, 3600, 4100],
+            ["Yamaha", "X-MAX 125", 2012, 25000, 1850, 2250],
+            ["Yamaha", "NMAX 125", 2021, 12000, 2350, 2750],
+            ["Yamaha", "R1", 2017, 25000, 11800, 13200],
+            ["Yamaha", "R1", 2007, 38000, 5800, 6700],
+            ["Yamaha", "R1", 1999, 45000, 4200, 4900],
+            ["Yamaha", "R6", 2018, 20000, 9900, 11200],
+            ["Yamaha", "R6", 2006, 35000, 4800, 5600],
+            ["Yamaha", "R7", 2022, 12000, 7200, 8000],
+            ["Yamaha", "MT-10", 2021, 16000, 10200, 11400],
+            ["Yamaha", "MT-09", 2022, 13000, 7400, 8300],
+            ["Yamaha", "MT-09", 2015, 24000, 5200, 5900],
+            ["Yamaha", "MT-07", 2022, 13000, 5300, 6000],
+            ["Yamaha", "MT-07", 2015, 26000, 4000, 4600],
+            ["Yamaha", "MT-125", 2021, 12000, 3400, 3900],
+            ["Yamaha", "Tracer 9", 2022, 14000, 8900, 9900],
+            ["Yamaha", "Tracer 900", 2018, 22000, 6800, 7600],
+            ["Yamaha", "Tracer 700", 2019, 18000, 5600, 6300],
+            ["Yamaha", "Ténéré 700", 2022, 14000, 7900, 8800],
+            ["Yamaha", "XSR 900", 2022, 12000, 7900, 8800],
+            ["Yamaha", "XSR 700", 2018, 16000, 5200, 5900],
+            ["Yamaha", "FZ6 Fazer", 2006, 38000, 2300, 2800],
+            ["Yamaha", "FZ8", 2012, 32000, 3800, 4400],
+            ["Yamaha", "FZ1", 2008, 38000, 4500, 5200],
+            ["Yamaha", "Fazer 600", 2001, 45000, 1750, 2200],
+            ["Yamaha", "TDM 900", 2006, 48000, 2700, 3300],
+            ["Yamaha", "XJ6", 2011, 30000, 3200, 3800],
+            ["Yamaha", "Diversion 600", 1998, 50000, 1300, 1700],
+            ["Yamaha", "XT 660", 2008, 32000, 3300, 3900],
+            ["Yamaha", "XJR 1300", 2005, 42000, 4400, 5200],
+            ["Yamaha", "TW 125", 2002, 20000, 1900, 2400],
+            ["Yamaha", "Booster / BW's 50", 2015, 14000, 1500, 1850],
+            // HONDA
+            ["Honda", "Forza 125", 2022, 14000, 3700, 4200],
+            ["Honda", "Forza 125", 2016, 22000, 2600, 3100],
+            ["Honda", "Forza 350", 2022, 13000, 4400, 5000],
+            ["Honda", "Forza 300", 2019, 18000, 3500, 4050],
+            ["Honda", "Forza 750", 2022, 15000, 8100, 9000],
+            ["Honda", "X-ADV 750", 2021, 18000, 8200, 9100],
+            ["Honda", "ADV 350", 2023, 8500, 4800, 5400],
+            ["Honda", "PCX 125", 2022, 13000, 2300, 2700],
+            ["Honda", "SH 125", 2020, 14000, 2500, 2950],
+            ["Honda", "SH 350", 2022, 12000, 3950, 4500],
+            ["Honda", "CB750 Hornet", 2023, 9500, 5500, 6200],
+            ["Honda", "CB600F Hornet", 2009, 32000, 3200, 3800],
+            ["Honda", "CB600F Hornet", 2001, 45000, 1900, 2400],
+            ["Honda", "CB650R", 2021, 15000, 6200, 7000],
+            ["Honda", "CB500F", 2019, 18000, 3900, 4450],
+            ["Honda", "CB500", 1998, 52000, 1400, 1800],
+            ["Honda", "CB1000R", 2019, 18000, 7900, 8900],
+            ["Honda", "CB1000R", 2010, 35000, 4400, 5100],
+            ["Honda", "CBR 1000 RR", 2018, 18000, 11900, 13200],
+            ["Honda", "CBR 1000 RR", 2006, 38000, 4900, 5700],
+            ["Honda", "CBR 600 RR", 2007, 35000, 4800, 5600],
+            ["Honda", "Africa Twin 1100", 2021, 20000, 10200, 11400],
+            ["Honda", "Africa Twin 1000", 2017, 28000, 7600, 8600],
+            ["Honda", "Africa Twin 750", 1997, 65000, 3600, 4400],
+            ["Honda", "Transalp 750", 2023, 8000, 7800, 8600],
+            ["Honda", "Transalp 650", 2004, 52000, 2400, 2950],
+            ["Honda", "VFR 800", 2005, 50000, 2900, 3500],
+            ["Honda", "VFR 750", 1995, 60000, 2100, 2700],
+            ["Honda", "Deauville 700", 2008, 48000, 2600, 3200],
+            ["Honda", "NT1100", 2022, 16000, 10400, 11600],
+            ["Honda", "Goldwing 1800", 2012, 48000, 13500, 15200],
+            ["Honda", "Varadero 125", 2008, 25000, 2100, 2600],
+            ["Honda", "Shadow 125", 2003, 22000, 2000, 2500],
+            // BMW
+            ["BMW", "R 1300 GS", 2024, 9000, 17800, 19500],
+            ["BMW", "R 1250 GS", 2021, 22000, 13500, 15000],
+            ["BMW", "R 1200 GS", 2013, 45000, 7200, 8200],
+            ["BMW", "R 1200 GS", 2006, 62000, 4800, 5600],
+            ["BMW", "R 1150 GS", 2001, 75000, 3600, 4300],
+            ["BMW", "R 1100 GS", 1996, 85000, 2900, 3500],
+            ["BMW", "R 1250 RT", 2021, 22000, 14800, 16400],
+            ["BMW", "R 1200 RT", 2010, 58000, 5800, 6700],
+            ["BMW", "R nineT", 2017, 18000, 8600, 9600],
+            ["BMW", "S 1000 RR", 2021, 14000, 15200, 16900],
+            ["BMW", "S 1000 RR", 2011, 32000, 8200, 9300],
+            ["BMW", "S 1000 XR", 2021, 18000, 12800, 14200],
+            ["BMW", "S 1000 R", 2021, 15000, 10900, 12100],
+            ["BMW", "F 900 R", 2022, 13000, 6200, 7000],
+            ["BMW", "F 900 XR", 2021, 16000, 7400, 8300],
+            ["BMW", "F 800 GS", 2012, 38000, 4900, 5700],
+            ["BMW", "F 800 R", 2013, 30000, 3600, 4200],
+            ["BMW", "F 650 GS", 2004, 42000, 2400, 2950],
+            ["BMW", "C 400 GT", 2022, 12000, 5400, 6100],
+            ["BMW", "C 650 GT", 2016, 26000, 4300, 5000],
+            ["BMW", "C 600 Sport", 2013, 32000, 2900, 3500],
+            ["BMW", "K 1200 S", 2006, 48000, 3900, 4600],
+            ["BMW", "K 1600 GT", 2015, 42000, 9800, 11100],
+            // TRIUMPH
+            ["Triumph", "Bonneville T120", 2019, 16000, 8200, 9200],
+            ["Triumph", "Bonneville T100", 2014, 20000, 5300, 6000],
+            ["Triumph", "Bonneville 865", 2009, 24000, 4400, 5100],
+            ["Triumph", "Street Twin 900", 2018, 16000, 6100, 6900],
+            ["Triumph", "Street Triple 765", 2022, 13000, 7400, 8300],
+            ["Triumph", "Street Triple 675", 2012, 28000, 4400, 5100],
+            ["Triumph", "Speed Triple 1200", 2022, 12000, 12400, 13800],
+            ["Triumph", "Speed Triple 1050", 2011, 32000, 5100, 5900],
+            ["Triumph", "Speed Triple 955", 2003, 42000, 3200, 3900],
+            ["Triumph", "Tiger 900", 2022, 15000, 9200, 10200],
+            ["Triumph", "Tiger 800", 2014, 34000, 5200, 6000],
+            ["Triumph", "Trident 660", 2022, 12000, 5400, 6100],
+            ["Triumph", "Rocket 3", 2021, 14000, 14800, 16400],
+            // DUCATI
+            ["Ducati", "Monster 937", 2022, 12000, 8200, 9100],
+            ["Ducati", "Monster 821", 2019, 18000, 6400, 7200],
+            ["Ducati", "Monster 796", 2012, 24000, 4700, 5400],
+            ["Ducati", "Monster 696", 2010, 26000, 3800, 4400],
+            ["Ducati", "Monster 600", 1999, 38000, 2400, 3000],
+            ["Ducati", "Scrambler 800", 2018, 16000, 5600, 6300],
+            ["Ducati", "Multistrada V4", 2022, 16000, 15800, 17500],
+            ["Ducati", "Multistrada 1200", 2013, 36000, 6600, 7500],
+            ["Ducati", "Panigale V4", 2021, 12000, 18200, 20200],
+            ["Ducati", "Panigale 959", 2017, 18000, 10800, 12000],
+            ["Ducati", "Hypermotard 950", 2020, 14000, 9200, 10200],
+            ["Ducati", "Diavel 1260", 2020, 16000, 13800, 15300],
+            // KAWASAKI
+            ["Kawasaki", "Z900", 2022, 14000, 6700, 7500],
+            ["Kawasaki", "Z900RS", 2020, 14000, 8400, 9400],
+            ["Kawasaki", "Z800", 2015, 26000, 4700, 5400],
+            ["Kawasaki", "Z750", 2010, 30000, 3300, 3850],
+            ["Kawasaki", "Z650", 2022, 14000, 4900, 5500],
+            ["Kawasaki", "Z1000", 2014, 28000, 6200, 7000],
+            ["Kawasaki", "ER-6n", 2011, 30000, 2800, 3350],
+            ["Kawasaki", "ER-5", 2002, 42000, 1300, 1700],
+            ["Kawasaki", "ZX-10R", 2019, 18000, 11400, 12700],
+            ["Kawasaki", "ZX-6R", 2009, 32000, 5200, 6000],
+            ["Kawasaki", "Ninja 650", 2020, 16000, 4800, 5500],
+            ["Kawasaki", "Ninja 400", 2020, 14000, 4200, 4800],
+            ["Kawasaki", "Versys 650", 2021, 16000, 5200, 5900],
+            ["Kawasaki", "W800", 2014, 18000, 4800, 5500],
+            ["Kawasaki", "Zephyr 750", 1995, 48000, 2900, 3600],
+            // SUZUKI
+            ["Suzuki", "SV 650", 2022, 13000, 4700, 5300],
+            ["Suzuki", "SV 650", 2005, 38000, 2200, 2700],
+            ["Suzuki", "GSX-S 1000", 2022, 14000, 8500, 9500],
+            ["Suzuki", "GSX-S 750", 2019, 18000, 5800, 6500],
+            ["Suzuki", "GSX-R 1000", 2017, 20000, 10200, 11400],
+            ["Suzuki", "GSX-R 750", 2008, 32000, 5200, 6000],
+            ["Suzuki", "GSX-R 600", 2007, 34000, 4600, 5300],
+            ["Suzuki", "Hayabusa 1300", 2008, 38000, 6400, 7400],
+            ["Suzuki", "Bandit 650", 2009, 36000, 2600, 3150],
+            ["Suzuki", "Bandit 600", 1999, 48000, 1600, 2050],
+            ["Suzuki", "Bandit 1200", 2003, 52000, 2700, 3300],
+            ["Suzuki", "Gladius 650", 2012, 26000, 3100, 3650],
+            ["Suzuki", "V-Strom 650", 2017, 22000, 4600, 5250],
+            ["Suzuki", "Burgman 650", 2015, 28000, 4200, 4900],
+            ["Suzuki", "Burgman 400", 2022, 13000, 4700, 5350],
+            ["Suzuki", "Burgman 125", 2015, 20000, 1600, 1950],
+            // APRILIA & MOTO GUZZI
+            ["Aprilia", "RS 660", 2022, 12000, 7500, 8300],
+            ["Aprilia", "Tuono 660", 2022, 11500, 7000, 7800],
+            ["Aprilia", "Tuono V4", 2021, 16000, 11200, 12600],
+            ["Aprilia", "RSV4", 2017, 18000, 10400, 11600],
+            ["Aprilia", "Shiver 750", 2012, 28000, 3100, 3700],
+            ["Aprilia", "SR GT 125", 2023, 8500, 2500, 2950],
+            ["Moto Guzzi", "V7 Stone", 2022, 11000, 6100, 6900],
+            ["Moto Guzzi", "V7 Classic", 2012, 22000, 4100, 4700],
+            ["Moto Guzzi", "V85 TT", 2021, 16000, 7400, 8300],
+            ["Moto Guzzi", "Stelvio", 2024, 6000, 12500, 13800],
+            ["Moto Guzzi", "California 1100", 2002, 48000, 4200, 5000],
+            // KTM, KYMCO, PEUGEOT, HARLEY-DAVIDSON, ROYAL ENFIELD, SYM
+            ["KTM", "1290 Super Duke R", 2021, 15000, 11600, 12900],
+            ["KTM", "890 Duke", 2022, 12000, 7200, 8000],
+            ["KTM", "790 Duke", 2019, 18000, 5800, 6500],
+            ["KTM", "690 Duke", 2015, 22000, 4200, 4850],
+            ["KTM", "390 Duke", 2021, 14000, 3400, 3950],
+            ["KTM", "125 Duke", 2020, 12000, 3100, 3600],
+            ["Kymco", "AK 550", 2021, 16000, 5200, 5900],
+            ["Kymco", "CV3 550", 2023, 9000, 7600, 8500],
+            ["Kymco", "Xciting 400", 2019, 18000, 3200, 3750],
+            ["Kymco", "Downtown 125", 2018, 18000, 1950, 2350],
+            ["Peugeot", "Metropolis 400", 2022, 13000, 4900, 5600],
+            ["Peugeot", "Metropolis 400", 2015, 24000, 2700, 3250],
+            ["Peugeot", "Satelis 125", 2013, 22000, 1250, 1550],
+            ["Peugeot", "Django 125", 2020, 10000, 2100, 2500],
+            ["Harley-Davidson", "Sportster 883", 2016, 20000, 6800, 7800],
+            ["Harley-Davidson", "Forty-Eight 1200", 2017, 16000, 9200, 10400],
+            ["Harley-Davidson", "Low Rider S", 2021, 14000, 15400, 17100],
+            ["Harley-Davidson", "Fat Boy 114", 2020, 16000, 16200, 18000],
+            ["Royal Enfield", "Interceptor 650", 2021, 12000, 4400, 5000],
+            ["Royal Enfield", "Continental GT 650", 2021, 10000, 4600, 5200],
+            ["Royal Enfield", "Himalayan 411", 2021, 14000, 3200, 3700],
+            ["Sym", "Maxsym TL 508", 2022, 12000, 5200, 5900],
+            ["Sym", "Jet 14 125", 2021, 10000, 1650, 1950]
+        ];
+
+        // Construire automatiquement la liste de marques & modèles depuis le référentiel
+        const ALL_BRANDS = [...new Set(INTERNAL_BENCHMARKS.map(r => r[0]))];
+        const MODELS_BY_BRAND = {};
+        INTERNAL_BENCHMARKS.forEach(([brand, model]) => {
+            if (!MODELS_BY_BRAND[brand]) MODELS_BY_BRAND[brand] = [];
+            if (!MODELS_BY_BRAND[brand].includes(model)) MODELS_BY_BRAND[brand].push(model);
+        });
+
+        const BAREME_LAURENT_LACHKAR = [
+            [1700, 700], [2300, 800], [2850, 850], [3400, 900],
+            [4000, 1000], [4550, 1050], [5100, 1100], [5650, 1150],
+            [6200, 1200], [7350, 1350], [8500, 1500], [9650, 1650],
+            [10800, 1800], [12000, 2000], [14300, 2300], [17700, 2700]
+        ];
+
+        const PACKS_CATALOG = {
+            bmw_gs: [
+                { id: "bmw_confort", label: "Pack Confort", delta: 650, fullPack: true },
+                { id: "bmw_touring", label: "Pack Touring", delta: 850, fullPack: true },
+                { id: "bmw_dynamique", label: "Pack Dynamique", delta: 950, fullPack: true },
+                { id: "bmw_innovation", label: "Pack Innovation", delta: 750, fullPack: true },
+                { id: "bmw_enduro", label: "Pack Enduro Pro", delta: 550, fullPack: false },
+                { id: "bmw_valises", label: "Valises / Top-Case BMW", delta: 650, fullPack: false },
+                { id: "bmw_nopack", label: "Sans pack (nue)", delta: -1200, exclusive: true }
+            ],
+            bmw_other: [
+                { id: "bmw_o_confort", label: "Pack Confort", delta: 500, fullPack: true },
+                { id: "bmw_o_touring", label: "Pack Touring", delta: 650, fullPack: true },
+                { id: "bmw_o_dynamique", label: "Pack Dynamique", delta: 700, fullPack: true },
+                { id: "bmw_o_bagagerie", label: "Valises / Top-Case", delta: 500, fullPack: false }
+            ],
+            yamaha: [
+                { id: "yam_techmax", label: "Tech MAX", delta: 900 },
+                { id: "yam_akra", label: "Ligne Akrapovič", delta: 550 },
+                { id: "yam_sport", label: "Pack Sport", delta: 250 },
+                { id: "yam_topcase", label: "Top-Case Yamaha", delta: 250 }
+            ],
+            honda: [
+                { id: "hon_dct", label: "Boîte DCT", delta: 750 },
+                { id: "hon_travel", label: "Pack Travel / Valises", delta: 650 },
+                { id: "hon_urban", label: "Pack Urban / Top-Case", delta: 350 },
+                { id: "hon_shifter", label: "Shifter / Échappement", delta: 300 }
+            ],
+            piaggio_vespa: [
+                { id: "pia_excl", label: "Finition Exclusive / Sport", delta: 400 },
+                { id: "pia_topcase", label: "Top-Case + Dosseret", delta: 250 },
+                { id: "pia_hiver", label: "Pare-brise + Tablier", delta: 200 },
+                { id: "pia_akra", label: "Ligne Akrapovič", delta: 350 }
+            ],
+            generic: [
+                { id: "gen_bagagerie", label: "Bagagerie / Top-Case", delta: 350 },
+                { id: "gen_echap", label: "Échappement homologué", delta: 350 },
+                { id: "gen_touring", label: "Pack Touring / Bulle", delta: 300 }
+            ]
+        };
+
+        const CONSOMMABLES = [
+            { id: "rev", label: "Révision / Vidange", amount: 180 },
+            { id: "pneu_av", label: "Pneu avant", amount: 130 },
+            { id: "pneu_ar", label: "Pneu arrière", amount: 160 },
+            { id: "freins", label: "Freins / Plaquettes", amount: 120 },
+            { id: "trans", label: "Courroie / Transm.", amount: 240 },
+            { id: "carro", label: "Carrosserie / Rayures", amount: 250 },
+            { id: "cle", label: "Clé Master manquante", amount: 150 },
+            { id: "ct", label: "Contrôle Technique", amount: 75 }
+        ];
+
+        const state = {
+            clientMode: false, hasEstimated: false,
+            marque: "", modele: "", annee: "", km: "",
+            lbcAds: [], lbcMinBase: 0, lbcLowBase: 0, lbcMedBase: 0, lbcTarget: 0,
+            sliderPct: 0, selectedPacks: [], activeFrais: {}, customFrais: []
+        };
+
+        /* =========================================================
+           2. UTILITAIRES & MOTEUR DE RECHERCHE SANS ERREUR
+        ========================================================= */
+        function formatEuro(v) {
+            return Math.round(Number(v) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+        }
+        function formatKm(v) {
+            return Math.round(Number(v) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove("opacity-0");
+            el.classList.add("opacity-100");
+            clearTimeout(window.__t);
+            window.__t = setTimeout(() => { el.classList.remove("opacity-100"); el.classList.add("opacity-0"); }, 2500);
+        }
+        function normalizeTokens(str) {
+            return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[-_/]/g, " ").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+        }
+        function findBenchmark(marque, modele, targetYear) {
+            const mLow = (marque || "").toLowerCase();
+            const modTokens = normalizeTokens(modele);
+            let best = null, bestScore = -1;
+            INTERNAL_BENCHMARKS.forEach((row) => {
+                const bBrand = row[0].toLowerCase();
+                if (bBrand !== mLow && !bBrand.includes(mLow) && !mLow.includes(bBrand)) return;
+                const bTokens = normalizeTokens(row[1]);
+                let score = 0;
+                modTokens.forEach((t) => {
+                    if (bTokens.includes(t)) score += 3;
+                    else if (bTokens.some(bt => bt.startsWith(t) || t.startsWith(bt))) score += 1.5;
+                });
+                if (score <= 0) return;
+                // Privilégier la référence la plus proche de l'année demandée
+                if (!isNaN(targetYear)) {
+                    const yDiff = Math.abs(row[2] - targetYear);
+                    score -= Math.min(2, yDiff * 0.08);
+                }
+                if (score > bestScore) { bestScore = score; best = row; }
+            });
+            return best;
+        }
+        function computeFallbackPrice(marque, modele, annee, km) {
+            const full = `${marque} ${modele}`.toLowerCase();
+            const isClassic = /(bonneville|vespa|px|harley|sportster|w800|v7|ninet|zephyr|goldwing)/i.test(full);
+            const ccMatch = full.match(/\b(50|125|200|250|300|310|350|400|450|500|530|550|560|600|650|660|675|696|700|750|765|800|821|850|883|900|937|950|1000|1050|1100|1150|1200|1250|1300|1600|1800)\b/);
+            const cc = ccMatch ? parseInt(ccMatch[1], 10) : 600;
+            let base = 5200;
+            if (cc <= 50) base = 1800;
+            else if (cc <= 125) base = 2600;
+            else if (cc <= 400) base = 4200;
+            else if (cc <= 750) base = 6200;
+            else if (cc <= 1050) base = 9200;
+            else base = 12800;
+
+            const age = Math.max(0, 2026 - annee);
+            // Décote progressive : plus douce pour les motos de plus de 12 ans (cote plancher)
+            for (let y = 0; y < age; y++) {
+                base *= (y < 5 ? 0.93 : (y < 12 ? 0.955 : 0.985));
+            }
+            base -= (km - 15000) * 0.022;
+            const floor = isClassic ? Math.max(1800, base * 0.7) : (cc <= 125 ? 750 : 1200);
+            return Math.max(floor, Math.round(base / 50) * 50);
+        }
+        function computeBaremeMargin(resale) {
+            if (resale <= 0) return 0;
+            const first = BAREME_LAURENT_LACHKAR[0];
+            if (resale <= first[0]) return Math.round((resale * (first[1] / first[0])) / 10) * 10;
+            for (let i = 0; i < BAREME_LAURENT_LACHKAR.length - 1; i++) {
+                const [r0, m0] = BAREME_LAURENT_LACHKAR[i];
+                const [r1, m1] = BAREME_LAURENT_LACHKAR[i + 1];
+                if (resale >= r0 && resale <= r1) {
+                    return Math.round((m0 + ((resale - r0) / (r1 - r0)) * (m1 - m0)) / 10) * 10;
+                }
+            }
+            const last = BAREME_LAURENT_LACHKAR[BAREME_LAURENT_LACHKAR.length - 1];
+            return Math.round((resale * (last[1] / last[0])) / 10) * 10;
+        }
+        function getPacksForVehicle(marque, modele) {
+            const m = (marque || "").toLowerCase();
+            const mod = (modele || "").toLowerCase();
+            if (m.includes("bmw")) return /(gs|1300|1250|1200|1150|1100|850|800|750)/.test(mod) ? PACKS_CATALOG.bmw_gs : PACKS_CATALOG.bmw_other;
+            if (m.includes("yamaha")) return PACKS_CATALOG.yamaha;
+            if (m.includes("honda")) return PACKS_CATALOG.honda;
+            if (m.includes("piaggio") || m.includes("vespa")) return PACKS_CATALOG.piaggio_vespa;
+            return PACKS_CATALOG.generic;
+        }
+        function buildLbcUrl(marque, modele, yr, km, mode = "strict") {
+            const q = [marque, modele].filter(Boolean).join(" ");
+            let url = "https://www.leboncoin.fr/recherche?category=3&search_in=subject&sort=price&order=asc";
+            if (q) url += "&text=" + encodeURIComponent(q);
+            if (mode === "all") return url;
+
+            const yearSpan = mode === "wide" ? 3 : 1;
+            const kmSpan = mode === "wide" ? 25000 : 10000;
+            const y = parseInt(yr, 10);
+            if (!isNaN(y)) url += `&regdate=${Math.max(1985, y - yearSpan)}-${Math.min(2026, y + yearSpan)}`;
+            const k = parseInt(km, 10);
+            if (!isNaN(k) && k > 0) url += `&mileage=${Math.max(0, Math.round((k - kmSpan) / 1000) * 1000)}-${Math.round((k + kmSpan) / 1000) * 1000}`;
+            return url;
+        }
+
+        /* =========================================================
+           3. ESTIMATION & REPÈRES LEBONCOIN
+        ========================================================= */
+        function runEstimation() {
+            const marque = document.getElementById("inputMarque").value.trim();
+            const modele = document.getElementById("inputModele").value.trim();
+            const annee = parseInt(document.getElementById("inputAnnee").value, 10);
+            const km = parseInt(document.getElementById("inputKm").value, 10);
+            if (!marque || !modele || isNaN(annee) || isNaN(km)) {
+                showToast("Renseignez la marque, le modèle, l'année et le kilométrage.");
+                return;
+            }
+            state.marque = marque; state.modele = modele; state.annee = annee; state.km = km;
+            state.hasEstimated = true;
+
+            const match = findBenchmark(marque, modele, annee);
+            let baseLow;
+            if (match) {
+                const refYr = match[2], refKm = match[3];
+                baseLow = match[4];
+                const diffYr = annee - refYr;
+                if (diffYr < 0) {
+                    for (let y = 0; y < Math.abs(diffYr); y++) {
+                        const age = 2026 - (refYr - y);
+                        baseLow *= (age > 12 ? 0.985 : (age > 6 ? 0.955 : 0.935));
+                    }
+                } else if (diffYr > 0) {
+                    baseLow *= Math.pow(1.05, diffYr);
+                }
+                baseLow -= (km - refKm) * 0.024;
+                baseLow = Math.max(750, Math.round(baseLow / 50) * 50);
+            } else {
+                baseLow = computeFallbackPrice(marque, modele, annee, km);
+            }
+
+            const label = `${marque} ${modele}`.trim();
+            state.lbcAds = [
+                { id: 1, titre: label, annee: Math.max(1991, annee - 1), km: km + 6500, prix: Math.max(650, Math.round((baseLow * 0.93) / 50) * 50), included: true },
+                { id: 2, titre: label, annee: annee, km: km + 2000, prix: baseLow, included: true },
+                { id: 3, titre: label, annee: annee, km: Math.max(1000, km - 1500), prix: Math.round((baseLow * 1.05) / 50) * 50, included: true },
+                { id: 4, titre: label, annee: Math.min(2026, annee + 1), km: Math.max(500, km - 4000), prix: Math.round((baseLow * 1.11) / 50) * 50, included: true },
+                { id: 5, titre: label, annee: annee, km: Math.max(500, km - 6000), prix: Math.round((baseLow * 1.18) / 50) * 50, included: true }
+            ].sort((a, b) => a.prix - b.prix);
+
+            recalcFromAds();
+            showToast(`Estimation prête : moy. basse ${formatEuro(state.lbcTarget)}`);
+
+            // Popup uniquement pour les recherches très extrêmes (évite les faux positifs)
+            const isExtreme = annee < 2005 || km > 75000;
+            if (isExtreme) {
+                updateLinks();
+                document.getElementById("lbcWidenModal").classList.remove("hidden");
+            }
+        }
+        function recalcFromAds() {
+            const active = state.lbcAds.filter((a) => a.included).sort((a, b) => a.prix - b.prix);
+            if (active.length === 0) {
+                state.lbcMinBase = 0; state.lbcLowBase = 0; state.lbcMedBase = 0; state.lbcTarget = 0;
+            } else {
+                const minP = active[0].prix;
+                const lowSlice = active.slice(0, Math.min(3, active.length));
+                const avgLow = Math.round(lowSlice.reduce((s, a) => s + a.prix, 0) / lowSlice.length / 10) * 10;
+                const medP = active[Math.floor(active.length / 2)].prix;
+                state.lbcMinBase = minP; state.lbcLowBase = avgLow; state.lbcMedBase = medP;
+                state.lbcTarget = Math.round((avgLow * (1 + state.sliderPct / 100)) / 10) * 10;
+            }
+            document.getElementById("inputLbcDirect").value = state.lbcTarget || "";
+            renderAdsList();
+            renderAll();
+        }
+
+        /* =========================================================
+           4. RENDU INTERFACE
+        ========================================================= */
+        function initBrandsDatalist() {
+            const dl = document.getElementById("datalistMarques");
+            dl.innerHTML = ALL_BRANDS.map(b => `<option value="${b}">`).join("");
+        }
+        function updateModelSuggestions(marque) {
+            const clean = (marque || "").trim().toLowerCase();
+            const key = Object.keys(MODELS_BY_BRAND).find((k) => k.toLowerCase() === clean);
+            const datalist = document.getElementById("datalistModeles");
+            const chips = document.getElementById("quickModelChips");
+            datalist.innerHTML = ""; chips.innerHTML = "";
+            if (!key) return;
+            MODELS_BY_BRAND[key].forEach((mod) => {
+                const opt = document.createElement("option");
+                opt.value = mod;
+                datalist.appendChild(opt);
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-[11px] font-semibold text-zinc-300 transition cursor-pointer";
+                btn.textContent = mod;
+                btn.onclick = () => {
+                    document.getElementById("inputModele").value = mod;
+                    renderPacks();
+                    updateLinks();
+                    document.getElementById("inputAnnee").focus();
+                };
+                chips.appendChild(btn);
+            });
+        }
+        function renderPacks() {
+            const m = document.getElementById("inputMarque").value;
+            const mod = document.getElementById("inputModele").value;
+            const available = getPacksForVehicle(m, mod);
+            document.getElementById("packsBrandHint").textContent = m ? `• ${m}` : "";
+            state.selectedPacks = state.selectedPacks.filter((sp) => available.some((a) => a.id === sp.id));
+            document.getElementById("btnFullPacks").classList.toggle("hidden", !available.some((p) => p.fullPack));
+
+            const grid = document.getElementById("packsChipsGrid");
+            grid.innerHTML = "";
+            available.forEach((pack) => {
+                const active = state.selectedPacks.some((sp) => sp.id === pack.id);
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition cursor-pointer ${
+                    active ? (pack.delta < 0 ? "bg-amber-500/20 border-amber-500 text-amber-200" : "bg-red-600/25 border-red-500 text-white") : "bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-600"
+                }`;
+                btn.innerHTML = `<span>${pack.label}</span><span class="${pack.delta < 0 ? "text-amber-400" : "text-emerald-400"}">${pack.delta >= 0 ? "+" : "-"}${formatEuro(Math.abs(pack.delta))}</span>`;
+                btn.onclick = () => {
+                    if (active) state.selectedPacks = state.selectedPacks.filter((sp) => sp.id !== pack.id);
+                    else if (pack.exclusive) state.selectedPacks = [pack];
+                    else { state.selectedPacks = state.selectedPacks.filter((sp) => !sp.exclusive); state.selectedPacks.push(pack); }
+                    renderPacks(); renderAll();
+                };
+                grid.appendChild(btn);
+            });
+            const delta = state.selectedPacks.reduce((s, p) => s + p.delta, 0);
+            const badge = document.getElementById("packsBadgeDelta");
+            if (state.selectedPacks.length > 0 && delta !== 0) {
+                badge.textContent = `${delta > 0 ? "+ " : "- "}${formatEuro(Math.abs(delta))}`;
+                badge.classList.remove("hidden");
+            } else badge.classList.add("hidden");
+        }
+        function renderFrais() {
+            const grid = document.getElementById("fraisTilesGrid");
+            grid.innerHTML = "";
+            CONSOMMABLES.forEach((item) => {
+                const active = state.activeFrais[item.id] !== undefined;
+                const val = active ? state.activeFrais[item.id] : item.amount;
+                const div = document.createElement("div");
+                div.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer transition select-none ${
+                    active ? "bg-red-600/15 border-red-600 text-white" : "bg-[#0a0b0e] border-zinc-800 text-zinc-300 hover:border-zinc-600"
+                }`;
+                div.innerHTML = `<span class="text-xs font-bold">${item.label}</span><span class="text-xs font-extrabold ${active ? "text-red-300" : "text-zinc-500"}">${formatEuro(val)}</span>`;
+                div.onclick = () => {
+                    if (active) delete state.activeFrais[item.id];
+                    else state.activeFrais[item.id] = item.amount;
+                    renderFrais(); renderAll();
+                };
+                grid.appendChild(div);
+            });
+        }
+        function renderCustomFrais() {
+            const el = document.getElementById("customFraisList");
+            el.innerHTML = "";
+            state.customFrais.forEach((f) => {
+                const tag = document.createElement("span");
+                tag.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-bold";
+                tag.innerHTML = `${f.label} : ${formatEuro(f.amount)} <button type="button" class="text-red-300 text-sm leading-none">&times;</button>`;
+                tag.querySelector("button").onclick = () => {
+                    state.customFrais = state.customFrais.filter((c) => c.id !== f.id);
+                    renderCustomFrais(); renderAll();
+                };
+                el.appendChild(tag);
+            });
+        }
+        function renderAdsList() {
+            const list = document.getElementById("lbcAdsList");
+            const badge = document.getElementById("adsCountBadge");
+            if (!list || !badge) return;
+            if (state.lbcAds.length === 0) {
+                badge.textContent = "0 repère";
+                list.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">Lancez une estimation pour afficher les repères triés par prix croissant.</p>`;
+                return;
+            }
+            const activeCount = state.lbcAds.filter((a) => a.included).length;
+            badge.textContent = `${activeCount}/${state.lbcAds.length} inclus`;
+            list.innerHTML = "";
+            state.lbcAds.forEach((ad) => {
+                const url = buildLbcUrl(state.marque, state.modele, ad.annee, ad.km);
+                const row = document.createElement("div");
+                row.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${
+                    ad.included ? "bg-[#0a0b0e] border-zinc-800 hover:border-orange-500/60" : "bg-zinc-950/50 border-zinc-900 opacity-45"
+                }`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" ${ad.included ? "checked" : ""} class="w-4 h-4 accent-orange-500 cursor-pointer shrink-0">
+                        <a href="${url}" target="_blank" rel="noopener noreferrer" class="min-w-0 group">
+                            <p class="text-xs font-bold text-white group-hover:text-orange-400 truncate">${ad.titre}</p>
+                            <p class="text-[11px] text-zinc-400">${ad.annee} • ${formatKm(ad.km)} km</p>
+                        </a>
+                    </div>
+                    <a href="${url}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-orange-400 whitespace-nowrap">${formatEuro(ad.prix)} ↗</a>
+                `;
+                row.querySelector("input").onchange = (e) => { ad.included = e.target.checked; recalcFromAds(); };
+                list.appendChild(row);
+            });
+        }
+        function updateLinks() {
+            const m = document.getElementById("inputMarque").value.trim();
+            const mod = document.getElementById("inputModele").value.trim();
+            const yr = document.getElementById("inputAnnee").value.trim();
+            const km = document.getElementById("inputKm").value.trim();
+
+            const urlStrict = buildLbcUrl(m, mod, yr, km, "strict");
+            const urlWide = buildLbcUrl(m, mod, yr, km, "wide");
+            const urlAll = buildLbcUrl(m, mod, yr, km, "all");
+
+            const hasVehicle = Boolean(m && mod);
+            const yearNum = parseInt(yr, 10);
+            const kmNum = parseInt(km, 10);
+            const autoWiden = hasVehicle && ((!isNaN(yearNum) && yearNum < 2005) || (!isNaN(kmNum) && kmNum > 75000));
+
+            const activeUrl = autoWiden ? urlWide : urlStrict;
+            const alertBox = document.getElementById("lbcAutoAlert");
+            if (alertBox) alertBox.classList.toggle("hidden", !autoWiden);
+
+            const lbcPill = document.getElementById("lbcModePill");
+            if (lbcPill) {
+                lbcPill.textContent = autoWiden ? "Élargi auto" : "Sain";
+                lbcPill.className = autoWiden
+                    ? "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30"
+                    : "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+            }
+
+            document.getElementById("linkLbcTop").href = activeUrl;
+            const lbcCard = document.getElementById("linkLbcCard");
+            lbcCard.href = activeUrl;
+            lbcCard.textContent = autoWiden ? "Ouvrir la recherche élargie ↗" : "Ouvrir la recherche filtrée ↗";
+            document.getElementById("linkLbcWide").href = urlWide;
+            document.getElementById("linkLbcAll").href = urlAll;
+            document.getElementById("modalLbcWide").href = urlWide;
+            document.getElementById("modalLbcAll").href = urlAll;
+        }
+        function renderAll() {
+            const packsDelta = state.selectedPacks.reduce((s, p) => s + p.delta, 0);
+            const totalFrais = Object.values(state.activeFrais).reduce((s, v) => s + v, 0)
+                + state.customFrais.reduce((s, c) => s + c.amount, 0);
+
+            document.getElementById("badgeTotalFrais").textContent = formatEuro(totalFrais);
+            document.getElementById("bdFraisVal").textContent = totalFrais > 0 ? `- ${formatEuro(totalFrais)}` : "0 €";
+            document.getElementById("sliderPctLabel").textContent = `${state.sliderPct > 0 ? "+" : ""}${state.sliderPct} %`;
+
+            if (!state.hasEstimated || state.lbcTarget <= 0) {
+                document.getElementById("heroVehicule").textContent = "Prêt pour l'estimation";
+                document.getElementById("heroSub").textContent = "Sélectionnez un véhicule à gauche et cliquez sur Estimer";
+                document.getElementById("heroNetPrice").textContent = "—";
+                document.getElementById("heroMarginPill").textContent = "Marge commerciale : —";
+                document.getElementById("negoOpenVal").textContent = "—";
+                document.getElementById("negoTargetVal").textContent = "—";
+                document.getElementById("negoMaxVal").textContent = "—";
+                document.getElementById("bdTargetPrice").textContent = "—";
+                document.getElementById("bdMarginVal").textContent = "—";
+                document.getElementById("bdNetVal").textContent = "—";
+                document.getElementById("lbcMinDisplay").textContent = "—";
+                document.getElementById("lbcLowDisplay").textContent = "—";
+                document.getElementById("lbcMedDisplay").textContent = "—";
+                document.getElementById("bdPacksRow").classList.add("hidden");
+                updateLinks();
+                return;
+            }
+
+            const targetResale = Math.max(300, Math.round(state.lbcTarget + packsDelta));
+            const margin = computeBaremeMargin(targetResale);
+            const pct = Math.round((margin / targetResale) * 1000) / 10;
+            const netClient = Math.max(0, targetResale - margin - totalFrais);
+            const openOffer = Math.max(0, Math.round((netClient - 250) / 10) * 10);
+            const maxOffer = Math.round((netClient + (targetResale >= 9000 ? 350 : 200)) / 10) * 10;
+
+            document.getElementById("heroVehicule").textContent = `${state.marque} ${state.modele}`;
+            const pTxt = state.selectedPacks.map((p) => p.label).join(" • ");
+            document.getElementById("heroSub").textContent = `Année ${state.annee} • ${formatKm(state.km)} km${pTxt ? " • " + pTxt : ""}`;
+            document.getElementById("heroNetPrice").textContent = formatEuro(netClient);
+            document.getElementById("heroMarginPill").textContent = `Marge commerciale : ${formatEuro(margin)} (${pct.toString().replace(".", ",")} %)`;
+            document.getElementById("negoOpenVal").textContent = formatEuro(openOffer);
+            document.getElementById("negoTargetVal").textContent = formatEuro(netClient);
+            document.getElementById("negoMaxVal").textContent = formatEuro(maxOffer);
+            document.getElementById("bdTargetPrice").textContent = formatEuro(targetResale);
+            document.getElementById("bdMarginLabel").textContent = `Marge commerciale déduite (${pct.toString().replace(".", ",")} %)`;
+            document.getElementById("bdMarginVal").textContent = `- ${formatEuro(margin)}`;
+            document.getElementById("bdNetVal").textContent = formatEuro(netClient);
+
+            const bdPacksRow = document.getElementById("bdPacksRow");
+            if (state.selectedPacks.length > 0 && packsDelta !== 0) {
+                bdPacksRow.classList.remove("hidden");
+                document.getElementById("bdPacksLabel").textContent = `Dont packs (${pTxt})`;
+                document.getElementById("bdPacksVal").textContent = `${packsDelta >= 0 ? "+ " : "- "}${formatEuro(Math.abs(packsDelta))}`;
+            } else bdPacksRow.classList.add("hidden");
+
+            document.getElementById("lbcMinDisplay").textContent = formatEuro(state.lbcMinBase);
+            document.getElementById("lbcLowDisplay").textContent = formatEuro(state.lbcTarget);
+            document.getElementById("lbcMedDisplay").textContent = formatEuro(state.lbcMedBase);
+            updateLinks();
+        }
+
+        /* =========================================================
+           5. INITIALISATION & ÉCOUTEURS
+        ========================================================= */
+        document.addEventListener("DOMContentLoaded", () => {
+            initBrandsDatalist();
+            renderPacks(); renderFrais(); renderCustomFrais(); renderAdsList(); renderAll();
+
+            document.querySelectorAll("#quickBrandChips .chip-brand").forEach((btn) => {
+                btn.onclick = () => {
+                    const b = btn.dataset.brand;
+                    document.getElementById("inputMarque").value = b;
+                    document.getElementById("inputModele").value = "";
+                    updateModelSuggestions(b);
+                    renderPacks(); updateLinks();
+                    document.getElementById("inputModele").focus();
+                };
+            });
+
+            document.getElementById("inputMarque").addEventListener("input", (e) => {
+                updateModelSuggestions(e.target.value); renderPacks(); updateLinks();
+            });
+            document.getElementById("inputModele").addEventListener("input", () => { renderPacks(); updateLinks(); });
+            ["inputAnnee", "inputKm"].forEach((id) => document.getElementById(id).addEventListener("input", updateLinks));
+
+            document.getElementById("btnFullPacks").onclick = () => {
+                const avail = getPacksForVehicle(document.getElementById("inputMarque").value, document.getElementById("inputModele").value);
+                const full = avail.filter((p) => p.fullPack);
+                const allChecked = full.every((fp) => state.selectedPacks.some((sp) => sp.id === fp.id));
+                state.selectedPacks = allChecked ? state.selectedPacks.filter((sp) => !sp.fullPack) : full.slice();
+                renderPacks(); renderAll();
+            };
+
+            document.getElementById("btnEstimer").onclick = runEstimation;
+
+            document.getElementById("btnResetForm").onclick = () => {
+                ["inputMarque", "inputModele", "inputAnnee", "inputKm", "inputLbcDirect"].forEach(id => document.getElementById(id).value = "");
+                document.getElementById("lbcSlider").value = 0;
+                state.hasEstimated = false; state.lbcAds = []; state.lbcTarget = 0; state.sliderPct = 0; state.selectedPacks = [];
+                updateModelSuggestions(""); renderPacks(); renderAdsList(); renderAll();
+                showToast("Formulaire réinitialisé");
+            };
+
+            document.getElementById("lbcSlider").addEventListener("input", (e) => {
+                state.sliderPct = parseInt(e.target.value, 10) || 0;
+                if (state.lbcLowBase > 0) {
+                    state.lbcTarget = Math.round((state.lbcLowBase * (1 + state.sliderPct / 100)) / 10) * 10;
+                    document.getElementById("inputLbcDirect").value = state.lbcTarget;
+                }
+                renderAll();
+            });
+
+            document.getElementById("inputLbcDirect").addEventListener("input", (e) => {
+                const val = Math.max(0, parseInt(e.target.value, 10) || 0);
+                state.lbcTarget = val;
+                if (val > 0) state.hasEstimated = true;
+                renderAll();
+            });
+
+            document.getElementById("btnResetFrais").onclick = () => {
+                state.activeFrais = {}; state.customFrais = [];
+                renderFrais(); renderCustomFrais(); renderAll();
+            };
+
+            document.getElementById("btnAddCustomFrais").onclick = () => {
+                const lbl = document.getElementById("customFraisLabel").value.trim();
+                const amt = parseInt(document.getElementById("customFraisAmount").value, 10) || 0;
+                if (!lbl || amt <= 0) { showToast("Indiquez un libellé et un montant."); return; }
+                state.customFrais.push({ id: Date.now(), label: lbl, amount: amt });
+                document.getElementById("customFraisLabel").value = "";
+                document.getElementById("customFraisAmount").value = "";
+                renderCustomFrais(); renderAll();
+            };
+
+            document.getElementById("btnToggleClientMode").onclick = () => {
+                state.clientMode = !state.clientMode;
+                document.body.classList.toggle("client-mode-active", state.clientMode);
+                document.getElementById("labelClientMode").textContent = state.clientMode ? "✓ Mode Client ON" : "👁 Mode Client";
+            };
+
+            const lbcModal = document.getElementById("lbcWidenModal");
+            ["btnCloseLbcModal", "btnCancelLbcModal"].forEach((id) => {
+                document.getElementById(id).addEventListener("click", () => {
+                    lbcModal.classList.add("hidden");
+                    if (id === "btnCancelLbcModal") document.getElementById("inputModele").focus();
+                });
+            });
+            lbcModal.addEventListener("click", (e) => { if (e.target === lbcModal) lbcModal.classList.add("hidden"); });
+
+            document.getElementById("btnCopyWhatsapp").onclick = () => {
+                if (!state.hasEstimated) { showToast("Lancez d'abord une estimation."); return; }
+                const txt = [
+                    `ESTIMATION REPRISE — VALO BIKE`,
+                    `Véhicule : ${state.marque} ${state.modele} (${state.annee} • ${formatKm(state.km)} km)`,
+                    `Offre de reprise nette : ${document.getElementById("heroNetPrice").textContent}`
+                ].join("\n");
+                const ta = document.createElement("textarea");
+                ta.value = txt; document.body.appendChild(ta); ta.select();
+                document.execCommand("copy"); document.body.removeChild(ta);
+                showToast("Récapitulatif copié !");
+            };
+        });
+    </script>
+</body>
+</html>
