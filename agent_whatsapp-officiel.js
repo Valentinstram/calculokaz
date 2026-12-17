@@ -794,7 +794,86 @@ async function handleIncomingMessage(msg) {
 ============================================================================ */
 const server = http.createServer((req, res) => {
     const parsedUrl = url.parse(req.url, true);
+// CORS : autorise valobike.fr à appeler l'API
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    if (req.method === "OPTIONS") {
+        res.writeHead(204);
+        res.end();
+        return;
+    }
 
+    // Route en direct : les 5 vraies annonces Leboncoin les moins chères
+    if (req.method === "GET" && parsedUrl.pathname === "/api/lbc") {
+        const marque = (parsedUrl.query.marque || "").trim();
+        const modele = (parsedUrl.query.modele || "").trim();
+        const annee = parseInt(parsedUrl.query.annee, 10) || 2022;
+        const km = parseInt(parsedUrl.query.km, 10) || 15000;
+
+        if (!marque || !modele) {
+            res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
+            res.end(JSON.stringify({ ads: [], error: "Marque ou modèle manquant" }));
+            return;
+        }
+
+        if (!GEMINI_API_KEY) {
+            res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
+            res.end(JSON.stringify({ ads: [], error: "GEMINI_API_KEY manquante sur Render" }));
+            return;
+        }
+
+        const prompt = `Cherche sur site:leboncoin.fr/ad/motos les 5 annonces ACTIVES et SAINES les moins chères en France pour :
+- Véhicule : ${marque} ${modele}
+- Année : entre ${annee - 1} et ${annee + 1}
+- Kilométrage : entre ${Math.max(0, km - 5000)} km et ${km + 5000} km
+
+EXCLUS absolument les accidentés, RSV, VEI, épaves, pour pièces ou moteur HS.
+Réponds UNIQUEMENT en JSON valide (aucun texte autour) avec cette structure exacte :
+{
+  "ads": [
+    {
+      "titre": "${marque} ${modele}",
+      "annee": ${annee},
+      "km": ${km},
+      "prix": 3500,
+      "url": "https://www.leboncoin.fr/ad/motos/..."
+    }
+  ]
+}`;
+
+        (async () => {
+            try {
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
+                const resp = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        tools: [{ google_search: {} }]
+                    })
+                });
+                const data = await resp.json();
+                const raw = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("\n");
+                const start = raw.indexOf("{");
+                const end = raw.lastIndexOf("}");
+                if (start === -1 || end <= start) throw new Error("Pas de JSON retourné");
+
+                const parsed = JSON.parse(raw.slice(start, end + 1));
+                const ads = (Array.isArray(parsed.ads) ? parsed.ads : [])
+                    .filter((a) => a && Number(a.prix) > 0 && a.url)
+                    .sort((a, b) => Number(a.prix) - Number(b.prix))
+                    .slice(0, 5);
+
+                res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+                res.end(JSON.stringify({ ads }));
+            } catch (err) {
+                res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
+                res.end(JSON.stringify({ ads: [], error: err.message }));
+            }
+        })();
+        return;
+    }
     if (req.method === "GET" && parsedUrl.pathname === "/") {
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify({
