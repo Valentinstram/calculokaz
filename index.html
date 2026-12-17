@@ -618,9 +618,29 @@
             ["Peugeot", "Satelis 125", 2013, 22000, 1250, 1550],
             ["Peugeot", "Django 125", 2020, 10000, 2100, 2500],
             ["Harley-Davidson", "Sportster 883", 2016, 20000, 6800, 7800],
+            ["Harley-Davidson", "Iron 883", 2018, 16000, 7600, 8600],
             ["Harley-Davidson", "Forty-Eight 1200", 2017, 16000, 9200, 10400],
-            ["Harley-Davidson", "Low Rider S", 2021, 14000, 15400, 17100],
+            ["Harley-Davidson", "Nightster 975", 2023, 8000, 10800, 12000],
+            ["Harley-Davidson", "Sportster S 1250", 2022, 10000, 12900, 14300],
+            ["Harley-Davidson", "Street Bob 114", 2022, 12000, 13400, 14800],
+            ["Harley-Davidson", "Street Bob 107", 2019, 18000, 11400, 12600],
+            ["Harley-Davidson", "Low Rider S 117", 2023, 10000, 17800, 19600],
+            ["Harley-Davidson", "Low Rider S 114", 2021, 14000, 15400, 17100],
+            ["Harley-Davidson", "Low Rider ST 117", 2023, 10000, 19200, 21200],
+            ["Harley-Davidson", "Fat Bob 114", 2021, 14000, 15200, 16800],
             ["Harley-Davidson", "Fat Boy 114", 2020, 16000, 16200, 18000],
+            ["Harley-Davidson", "Breakout 117", 2023, 9000, 21500, 23800],
+            ["Harley-Davidson", "Breakout 114", 2020, 14000, 18200, 20200],
+            ["Harley-Davidson", "Heritage Classic 114", 2021, 16000, 17800, 19600],
+            ["Harley-Davidson", "Road King Special 114", 2021, 16000, 19500, 21500],
+            ["Harley-Davidson", "Street Glide 114", 2021, 18000, 21200, 23500],
+            ["Harley-Davidson", "Street Glide Special 114", 2022, 15000, 23500, 25800],
+            ["Harley-Davidson", "Road Glide Special 114", 2022, 15000, 24200, 26500],
+            ["Harley-Davidson", "Electra Glide", 2014, 42000, 13800, 15400],
+            ["Harley-Davidson", "Pan America 1250", 2022, 14000, 12800, 14200],
+            ["Harley-Davidson", "V-Rod", 2012, 26000, 11800, 13200],
+            ["Harley-Davidson", "Dyna Street Bob", 2013, 28000, 9600, 10800],
+            ["Harley-Davidson", "Softail Slim", 2016, 22000, 12600, 14000],
             ["Royal Enfield", "Interceptor 650", 2021, 12000, 4400, 5000],
             ["Royal Enfield", "Continental GT 650", 2021, 10000, 4600, 5200],
             ["Royal Enfield", "Himalayan 411", 2021, 14000, 3200, 3700],
@@ -749,16 +769,30 @@
         }
         function computeFallbackPrice(marque, modele, annee, km) {
             const full = `${marque} ${modele}`.toLowerCase();
-            const isClassic = /(bonneville|vespa|px|harley|sportster|w800|v7|ninet|zephyr|goldwing)/i.test(full);
-            const ccMatch = full.match(/\b(50|125|200|250|300|310|350|400|450|500|530|550|560|600|650|660|675|696|700|750|765|800|821|850|883|900|937|950|1000|1050|1100|1150|1200|1250|1300|1600|1800)\b/);
-            const cc = ccMatch ? parseInt(ccMatch[1], 10) : 600;
+            const isHarley = /harley|davidson|\b(street\s*glide|road\s*glide|road\s*king|breakout|fat\s*boy|fat\s*bob|low\s*rider|heritage|softail|dyna|electra|pan\s*america|sportster)\b/i.test(full);
+            const isClassic = isHarley || /(bonneville|vespa|px|w800|v7|ninet|zephyr|goldwing)/i.test(full);
+
             let base = 5200;
-            if (cc <= 50) base = 1800;
-            else if (cc <= 125) base = 2600;
-            else if (cc <= 400) base = 4200;
-            else if (cc <= 750) base = 6200;
-            else if (cc <= 1050) base = 9200;
-            else base = 12800;
+            let cc = 600;
+
+            if (isHarley) {
+                // Harley-Davidson utilise des cubic inches (88, 96, 103, 107, 114, 117, 121)
+                if (/\b(117|121|cvo)\b/.test(full)) base = 24500;
+                else if (/\b(114|street\s*glide|road\s*glide|road\s*king|electra|ultra)\b/.test(full)) base = 21500;
+                else if (/\b(107|103|breakout|fat\s*boy|heritage|low\s*rider)\b/.test(full)) base = 17500;
+                else if (/\b(96|88|dyna|softail|v-?rod|pan\s*america)\b/.test(full)) base = 14000;
+                else base = 10500; // Sportster / 883 / 1200 / Nightster
+                cc = 1200;
+            } else {
+                const ccMatch = full.match(/\b(50|125|200|250|300|310|350|400|450|500|530|550|560|600|650|660|675|696|700|750|765|800|821|850|883|900|937|950|1000|1050|1100|1150|1200|1250|1300|1600|1800)\b/);
+                cc = ccMatch ? parseInt(ccMatch[1], 10) : 600;
+                if (cc <= 50) base = 1800;
+                else if (cc <= 125) base = 2600;
+                else if (cc <= 400) base = 4200;
+                else if (cc <= 750) base = 6200;
+                else if (cc <= 1050) base = 9200;
+                else base = 12800;
+            }
 
             const age = Math.max(0, 2026 - annee);
             // Décote progressive : plus douce pour les motos de plus de 12 ans (cote plancher)
@@ -766,7 +800,7 @@
                 base *= (y < 5 ? 0.93 : (y < 12 ? 0.955 : 0.985));
             }
             base -= (km - 15000) * 0.022;
-            const floor = isClassic ? Math.max(1800, base * 0.7) : (cc <= 125 ? 750 : 1200);
+            const floor = isHarley ? 5500 : (isClassic ? Math.max(1800, base * 0.7) : (cc <= 125 ? 750 : 1200));
             return Math.max(floor, Math.round(base / 50) * 50);
         }
         function computeBaremeMargin(resale) {
