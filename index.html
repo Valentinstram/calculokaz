@@ -46,26 +46,65 @@
         }
         @media (max-width: 640px) {
             input, select { font-size: 16px !important; }
+            #pinInput { font-size: 24px !important; }
         }
     </style>
 </head>
 <body class="text-slate-100 min-h-screen flex flex-col antialiased overflow-x-hidden">
 
+    <!-- POP-UP DE VERROUILLAGE (SITE FLOUTÉ DERRIÈRE, CODE : 2210) -->
+    <div id="pinLockScreen" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-[320px] sm:max-w-xs bg-[#12141a] border border-zinc-700/80 rounded-2xl p-5 sm:p-6 text-center shadow-2xl">
+            <img
+                src="https://raw.githubusercontent.com/Valentinstram/calculokaz/main/logo%20valo%20bike%20v2.jpeg"
+                alt="VALO BIKE"
+                class="h-12 sm:h-14 w-auto mx-auto object-contain mb-4 select-none mix-blend-screen"
+            >
+            <label for="pinInput" class="block text-sm font-bold text-white mb-3">
+                Mot de passe
+            </label>
+            <form id="pinForm" class="space-y-3">
+                <input
+                    type="password"
+                    id="pinInput"
+                    inputmode="numeric"
+                    maxlength="4"
+                    autocomplete="off"
+                    placeholder="••••"
+                    autofocus
+                    class="w-full text-center text-2xl font-black tracking-[0.4em] text-white bg-[#0a0b0e] border border-zinc-600 focus:border-red-500 rounded-xl py-3 px-4 outline-none transition"
+                >
+                <button
+                    type="submit"
+                    class="w-full bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer"
+                >
+                    Entrer
+                </button>
+            </form>
+            <p id="pinError" class="hidden text-xs font-bold text-red-400 mt-3">Mot de passe incorrect</p>
+            <img
+                src="https://raw.githubusercontent.com/Valentinstram/calculokaz/main/logo%20by%20stram.jpeg"
+                alt="by Stram"
+                class="h-7 sm:h-8 w-auto mx-auto object-contain mt-5 opacity-85 select-none mix-blend-screen"
+            >
+        </div>
+    </div>
+
     <!-- EN-TÊTE : Logos officiels Valo Bike & by Stram -->
     <header class="bg-black border-b-2 border-red-600 sticky top-0 z-40 shadow-lg shadow-red-900/20">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-            <a href="#" class="flex items-center gap-3 shrink-0" aria-label="Valo Bike — Estimation & Reprise Moto">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+            <a href="#" class="flex items-center gap-2 shrink-0 min-w-0" aria-label="Valo Bike — Estimation & Reprise Moto">
                 <img
                     src="https://raw.githubusercontent.com/Valentinstram/calculokaz/main/logo%20valo%20bike%20v2.jpeg"
                     alt="VALO BIKE — Estimation & Reprise Moto"
-                    class="h-12 sm:h-14 md:h-16 w-auto max-w-[68vw] sm:max-w-[380px] object-contain select-none shrink-0 mix-blend-screen"
+                    class="h-10 sm:h-14 md:h-16 w-auto max-w-[60vw] sm:max-w-[380px] object-contain select-none shrink-0 mix-blend-screen"
                 >
             </a>
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <img
                     src="https://raw.githubusercontent.com/Valentinstram/calculokaz/main/logo%20by%20stram.jpeg"
                     alt="by Stram"
-                    class="h-8 sm:h-9 w-auto object-contain select-none shrink-0 mix-blend-screen"
+                    class="h-6 sm:h-9 w-auto object-contain select-none shrink-0 mix-blend-screen"
                 >
             </div>
         </div>
@@ -108,6 +147,7 @@
                                 <button type="button" data-brand="Kawasaki" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Kawasaki</button>
                                 <button type="button" data-brand="Suzuki" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Suzuki</button>
                                 <button type="button" data-brand="KTM" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">KTM</button>
+                                <button type="button" data-brand="Harley-Davidson" class="chip-brand px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-semibold text-zinc-300 transition cursor-pointer">Harley-Davidson</button>
                             </div>
                         </div>
 
@@ -221,7 +261,7 @@
 
                     <div class="bg-[#0a0b0e]/80 border border-zinc-800 rounded-2xl p-4 sm:p-5 text-center mb-4">
                         <p class="text-[11px] font-bold uppercase tracking-widest text-zinc-400">Offre de reprise nette client</p>
-                        <p id="heroNetPrice" class="text-4xl sm:text-5xl font-black text-white tracking-tight mt-1">—</p>
+                        <p id="heroNetPrice" class="text-3xl sm:text-5xl font-black text-white tracking-tight mt-1 break-words">—</p>
                         <div class="mt-2.5 flex justify-center margin-sensitive">
                             <span id="heroMarginPill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
                                 Marge commerciale : —
@@ -229,18 +269,18 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-4 margin-sensitive">
-                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-2.5 text-center">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 mb-4 margin-sensitive">
+                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-2.5 text-center flex sm:block items-center justify-between px-4 sm:px-2.5">
                             <p class="text-[10px] font-bold uppercase text-zinc-400">Ouverture</p>
-                            <p id="negoOpenVal" class="text-sm sm:text-base font-extrabold text-zinc-200 mt-0.5">—</p>
+                            <p id="negoOpenVal" class="text-sm sm:text-base font-extrabold text-zinc-200 sm:mt-0.5">—</p>
                         </div>
-                        <div class="bg-red-950/25 border border-red-600/50 rounded-xl p-2.5 text-center">
+                        <div class="bg-red-950/25 border border-red-600/50 rounded-xl p-2.5 text-center flex sm:block items-center justify-between px-4 sm:px-2.5">
                             <p class="text-[10px] font-bold uppercase text-red-300">Cible nette</p>
-                            <p id="negoTargetVal" class="text-sm sm:text-base font-extrabold text-white mt-0.5">—</p>
+                            <p id="negoTargetVal" class="text-sm sm:text-base font-extrabold text-white sm:mt-0.5">—</p>
                         </div>
-                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-2.5 text-center">
+                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-2.5 text-center flex sm:block items-center justify-between px-4 sm:px-2.5">
                             <p class="text-[10px] font-bold uppercase text-emerald-400">Plafond max</p>
-                            <p id="negoMaxVal" class="text-sm sm:text-base font-extrabold text-emerald-300 mt-0.5">—</p>
+                            <p id="negoMaxVal" class="text-sm sm:text-base font-extrabold text-emerald-300 sm:mt-0.5">—</p>
                         </div>
                     </div>
 
@@ -645,7 +685,192 @@
             ["Royal Enfield", "Continental GT 650", 2021, 10000, 4600, 5200],
             ["Royal Enfield", "Himalayan 411", 2021, 14000, 3200, 3700],
             ["Sym", "Maxsym TL 508", 2022, 12000, 5200, 5900],
-            ["Sym", "Jet 14 125", 2021, 10000, 1650, 1950]
+            ["Sym", "Jet 14 125", 2021, 10000, 1650, 1950],
+            // FANTIC
+            ["Fantic", "Caballero 500 Scrambler", 2022, 9000, 4400, 5000],
+            ["Fantic", "Caballero 500 Rally", 2022, 9500, 4600, 5250],
+            ["Fantic", "Caballero 125 Scrambler", 2022, 8500, 3300, 3800],
+            ["Fantic", "Caballero 700", 2023, 6000, 6800, 7600],
+            ["Fantic", "XEF 250", 2022, 4500, 5400, 6100],
+            ["Fantic", "XMF 125 Motard", 2022, 8000, 3400, 3900],
+            ["Fantic", "XM 50 Performance", 2022, 6500, 2200, 2600],
+            // CFMOTO
+            ["CFMoto", "800MT Touring", 2023, 8500, 7600, 8500],
+            ["CFMoto", "800MT Explore", 2024, 5000, 8600, 9500],
+            ["CFMoto", "800NK", 2024, 4500, 5800, 6500],
+            ["CFMoto", "700CL-X Heritage", 2022, 10000, 4400, 5000],
+            ["CFMoto", "700CL-X Sport", 2022, 9000, 4600, 5200],
+            ["CFMoto", "650MT", 2022, 12000, 3900, 4450],
+            ["CFMoto", "650NK", 2022, 12000, 3400, 3900],
+            ["CFMoto", "450SR", 2023, 7000, 4600, 5200],
+            ["CFMoto", "450NK", 2024, 4000, 4200, 4800],
+            ["CFMoto", "450MT", 2024, 4000, 5100, 5750],
+            ["CFMoto", "300NK", 2022, 10000, 2600, 3050],
+            // ZERO MOTORCYCLES
+            ["Zero", "SR/F", 2022, 10000, 11800, 13200],
+            ["Zero", "SR/S", 2022, 10000, 12200, 13600],
+            ["Zero", "SR 14.4", 2021, 12000, 8900, 9900],
+            ["Zero", "DSR/X", 2023, 6000, 15200, 16900],
+            ["Zero", "DSR 14.4", 2021, 12000, 8400, 9400],
+            ["Zero", "DS 7.2", 2021, 10000, 6200, 7000],
+            ["Zero", "FXE", 2022, 7000, 7400, 8300],
+            ["Zero", "FX 7.2", 2020, 9000, 5800, 6600],
+            ["Zero", "S 11kW", 2022, 9500, 7900, 8800],
+            // INDIAN
+            ["Indian", "Scout Bobber", 2021, 12000, 10400, 11600],
+            ["Indian", "Scout", 2020, 14000, 9800, 10900],
+            ["Indian", "FTR 1200", 2021, 12000, 9900, 11100],
+            ["Indian", "Chief Dark Horse", 2022, 10000, 13800, 15300],
+            ["Indian", "Chieftain", 2020, 18000, 18200, 20200],
+            ["Indian", "Challenger", 2021, 15000, 21500, 23800],
+            ["Indian", "Springfield", 2019, 20000, 15600, 17400],
+            // BENELLI
+            ["Benelli", "TRK 502 X", 2022, 12000, 4200, 4800],
+            ["Benelli", "TRK 502", 2021, 14000, 3800, 4350],
+            ["Benelli", "TRK 702 X", 2024, 5500, 5800, 6500],
+            ["Benelli", "Leoncino 500", 2022, 11000, 3600, 4150],
+            ["Benelli", "Leoncino 800", 2023, 7000, 5200, 5900],
+            ["Benelli", "752S", 2021, 12000, 4400, 5000],
+            ["Benelli", "TNT 125", 2022, 8500, 1950, 2300],
+            // HUSQVARNA
+            ["Husqvarna", "Svartpilen 401", 2022, 10000, 3600, 4150],
+            ["Husqvarna", "Vitpilen 401", 2022, 9500, 3500, 4050],
+            ["Husqvarna", "Svartpilen 701", 2020, 14000, 5400, 6100],
+            ["Husqvarna", "Svartpilen 125", 2022, 8500, 3100, 3600],
+            ["Husqvarna", "701 Supermoto", 2022, 9000, 7800, 8700],
+            ["Husqvarna", "701 Enduro", 2022, 10000, 7600, 8500],
+            ["Husqvarna", "Norden 901", 2022, 12000, 9400, 10500],
+            ["Husqvarna", "TE 300", 2022, 4000, 6900, 7700],
+            // BETA, SHERCO, GASGAS
+            ["Beta", "RR 300", 2022, 3500, 5800, 6500],
+            ["Beta", "RR 125 Motard", 2022, 8000, 3200, 3700],
+            ["Beta", "RR 50 Motard", 2022, 6500, 2200, 2600],
+            ["Sherco", "300 SEF", 2022, 3500, 6200, 7000],
+            ["Sherco", "50 SM-R", 2022, 6000, 2400, 2800],
+            ["GasGas", "SM 700", 2023, 6000, 7900, 8800],
+            ["GasGas", "ES 700", 2023, 6500, 7700, 8600],
+            ["GasGas", "EC 300", 2022, 3500, 6400, 7200],
+            // VOGE, ZONTES, QJMOTO, KOVE
+            ["Voge", "525DSX", 2023, 7000, 4600, 5200],
+            ["Voge", "500DSX", 2022, 10000, 3900, 4450],
+            ["Voge", "500R", 2022, 10000, 3400, 3900],
+            ["Voge", "300 Rally", 2023, 6000, 3100, 3600],
+            ["Voge", "900DSX", 2024, 4000, 8400, 9300],
+            ["Zontes", "125 Scrambler", 2022, 8500, 2300, 2700],
+            ["Zontes", "125 Roadster", 2022, 9000, 2200, 2600],
+            ["Zontes", "350T", 2023, 8000, 3900, 4450],
+            ["Zontes", "350D", 2023, 7000, 3600, 4150],
+            ["QJMoto", "SRT 800 X", 2023, 7500, 6200, 7000],
+            ["QJMoto", "SRT 550 X", 2023, 7500, 4400, 5000],
+            ["Kove", "450 Rally", 2024, 3500, 7200, 8000],
+            ["Kove", "800X Pro", 2024, 3000, 7800, 8700],
+            // BRIXTON, MASH, F.B MONDIAL, MV AGUSTA, ENERGICA
+            ["Brixton", "Cromwell 125", 2022, 8000, 1750, 2100],
+            ["Brixton", "Cromwell 1200", 2023, 6000, 6800, 7600],
+            ["Brixton", "Crossfire 500", 2022, 9500, 3800, 4350],
+            ["Mash", "Seventy 125", 2021, 9000, 1300, 1600],
+            ["Mash", "Five Hundred 400", 2020, 12000, 2400, 2850],
+            ["Mash", "X-Ride 650", 2022, 8000, 3500, 4050],
+            ["F.B Mondial", "HPS 125", 2022, 8500, 2400, 2850],
+            ["F.B Mondial", "Piega 125", 2023, 6000, 2900, 3350],
+            ["MV Agusta", "Brutale 800", 2020, 14000, 8900, 9900],
+            ["MV Agusta", "Dragster 800 RR", 2021, 12000, 12400, 13800],
+            ["MV Agusta", "F3 800", 2020, 13000, 11800, 13200],
+            ["MV Agusta", "Turismo Veloce 800", 2020, 18000, 10200, 11400],
+            ["Energica", "Eva Ribelle", 2022, 9000, 14800, 16400],
+            ["Energica", "Experia", 2023, 6000, 18500, 20500],
+            // COMPLÉMENTS ÉLECTRIQUES & SCOOTERS URBAINS
+            ["BMW", "CE 04", 2023, 6000, 9400, 10500],
+            ["BMW", "CE 02", 2024, 2500, 5600, 6300],
+            ["BMW", "C Evolution", 2018, 18000, 6800, 7600],
+            ["NIU", "NQi GTS", 2022, 6500, 2300, 2700],
+            ["NIU", "MQi GT", 2022, 6000, 1950, 2300],
+            ["Super Soco", "TC Max", 2022, 6500, 2700, 3150],
+            ["Super Soco", "CPx", 2022, 6000, 2600, 3050],
+            ["Silence", "S01", 2022, 7500, 3400, 3950],
+            ["Silence", "S01+", 2023, 5000, 4200, 4800],
+            ["Horwin", "SK3", 2023, 4500, 2600, 3050],
+            ["Horwin", "EK3", 2022, 6000, 2400, 2850],
+            ["Sur-Ron", "Light Bee X", 2023, 2500, 3400, 3900],
+            ["Sur-Ron", "Ultra Bee", 2023, 2000, 5200, 5850],
+            ["Talaria", "Sting R", 2023, 2500, 3600, 4150],
+            ["Stark", "Varg", 2024, 1000, 9800, 10900],
+            ["Lambretta", "V125 Special", 2022, 7000, 2300, 2700],
+            ["Lambretta", "G350", 2023, 4500, 4900, 5500],
+            ["Italjet", "Dragster 125", 2023, 4500, 3900, 4450],
+            ["Italjet", "Dragster 200", 2023, 4000, 4400, 4950],
+            ["Malaguti", "Madison 125", 2022, 8000, 2100, 2500],
+            ["Malaguti", "Dune 125", 2022, 7500, 2200, 2600],
+            ["Orcal", "Astor 125", 2021, 9000, 1450, 1750],
+            ["Orcal", "SK01 125", 2022, 7500, 2100, 2500],
+            // MOTO MORINI, SWM, KEEWAY, RIEJU, DERBI, GILERA, MBK
+            ["Moto Morini", "X-Cape 650", 2023, 8500, 5400, 6100],
+            ["Moto Morini", "Seiemmezzo STR", 2023, 6000, 4800, 5400],
+            ["SWM", "Gran Milano 440", 2020, 10000, 2600, 3050],
+            ["SWM", "Six Days 500", 2022, 8000, 3400, 3900],
+            ["Keeway", "RKF 125", 2022, 8000, 1650, 1950],
+            ["Keeway", "K-Light 125", 2021, 9000, 1550, 1850],
+            ["Rieju", "MRT 50 Pro", 2022, 6500, 2300, 2700],
+            ["Rieju", "Century 125", 2022, 8000, 2600, 3050],
+            ["Rieju", "Aventura 500", 2024, 4000, 5600, 6300],
+            ["Derbi", "Senda 50 DRD", 2018, 12000, 1550, 1900],
+            ["Derbi", "Mulhacen 125", 2010, 18000, 1400, 1750],
+            ["Gilera", "GP 800", 2010, 34000, 3200, 3850],
+            ["Gilera", "Fuoco 500", 2012, 32000, 2400, 2950],
+            ["Gilera", "Runner 125", 2010, 22000, 1400, 1750],
+            ["Gilera", "SMT 50", 2018, 12000, 1600, 1950],
+            ["MBK", "Booster 50", 2015, 14000, 1550, 1900],
+            ["MBK", "Nitro 50", 2015, 14000, 1400, 1750],
+            ["MBK", "Skycruiser 125", 2012, 24000, 1700, 2100],
+            ["MBK", "Evolis 125", 2015, 20000, 1850, 2250],
+            // CUSTOMS, NÉO-RÉTRO & COLLECTION
+            ["Hyosung", "Aquila 125", 2022, 8000, 2600, 3050],
+            ["Hyosung", "Bobber GV 300", 2022, 7000, 3400, 3950],
+            ["Leonart", "Daytona 125", 2021, 8000, 2500, 2950],
+            ["Bullit", "Hero 125", 2021, 8500, 1750, 2100],
+            ["Bluroc", "Hero 125", 2022, 7000, 1850, 2200],
+            ["Magpower", "Legenders 125", 2022, 7000, 2400, 2850],
+            ["Buell", "XB12S Lightning", 2007, 32000, 5800, 6800],
+            ["Buell", "XB9SX", 2006, 36000, 4800, 5600],
+            ["Victory", "Vegas 8-Ball", 2013, 28000, 8900, 10200],
+            ["Victory", "Gunner", 2015, 24000, 9800, 11200],
+            ["Norton", "Commando 961", 2016, 12000, 11500, 13000],
+            ["Cagiva", "Mito 125", 2000, 24000, 3200, 3900],
+            ["Cagiva", "Raptor 650", 2003, 38000, 2100, 2600],
+            ["Bimota", "Tesi H2", 2021, 5000, 42000, 46000],
+            ["Ural", "Ranger 750", 2018, 18000, 12800, 14500],
+            // COMPLÉMENTS MARQUES MAJEURES
+            ["Honda", "CMX 500 Rebel", 2021, 12000, 4800, 5400],
+            ["Honda", "CMX 1100 Rebel", 2022, 10000, 8200, 9100],
+            ["Honda", "CL500", 2023, 6000, 5100, 5750],
+            ["Honda", "CB1000 Hornet", 2025, 3000, 9400, 10400],
+            ["Honda", "Dax 125", 2023, 4000, 3400, 3850],
+            ["Honda", "Monkey 125", 2022, 6000, 3200, 3650],
+            ["Yamaha", "MT-09 SP", 2022, 12000, 8800, 9700],
+            ["Yamaha", "Tracer 9 GT", 2022, 14000, 10800, 12000],
+            ["Yamaha", "R3", 2021, 12000, 4200, 4800],
+            ["Yamaha", "R125", 2021, 12000, 3600, 4150],
+            ["Kawasaki", "Z900 SE", 2023, 9000, 8400, 9300],
+            ["Kawasaki", "Z500", 2024, 4000, 4900, 5500],
+            ["Kawasaki", "Eliminator 500", 2024, 4000, 5200, 5800],
+            ["Kawasaki", "ZX-4RR", 2024, 4500, 7900, 8800],
+            ["Suzuki", "GSX-8S", 2023, 7000, 6600, 7350],
+            ["Suzuki", "GSX-8R", 2024, 4500, 7600, 8450],
+            ["Suzuki", "V-Strom 800 DE", 2023, 7500, 8400, 9350],
+            ["Suzuki", "GSX-S 1000 GX", 2024, 5000, 13400, 14800],
+            ["Triumph", "Speed 400", 2024, 4000, 4600, 5150],
+            ["Triumph", "Scrambler 400 X", 2024, 4000, 4900, 5500],
+            ["Triumph", "Daytona 660", 2024, 4000, 7800, 8650],
+            ["Triumph", "Tiger Sport 660", 2022, 12000, 6800, 7600],
+            ["Ducati", "Hypermotard 698 Mono", 2024, 4000, 10800, 12000],
+            ["Ducati", "DesertX", 2023, 8500, 12800, 14200],
+            ["Ducati", "Streetfighter V4", 2022, 10000, 16800, 18600],
+            ["Ducati", "Streetfighter V2", 2022, 10000, 13400, 14800],
+            ["KTM", "990 Duke", 2024, 4000, 11400, 12600],
+            ["KTM", "1390 Super Duke R", 2024, 4000, 17800, 19600],
+            ["KTM", "890 Adventure", 2022, 12000, 9600, 10700],
+            ["Aprilia", "RS 457", 2024, 4000, 5800, 6500],
+            ["Aprilia", "Tuareg 660", 2022, 12000, 8600, 9600]
         ];
 
         // Construire automatiquement la liste de marques & modèles depuis le référentiel
@@ -1142,6 +1367,31 @@
            5. INITIALISATION & ÉCOUTEURS
         ========================================================= */
         document.addEventListener("DOMContentLoaded", () => {
+            // Vérification du code PIN (2210)
+            const ACCESS_PIN = "2210";
+            const lockScreen = document.getElementById("pinLockScreen");
+            const pinForm = document.getElementById("pinForm");
+            const pinInput = document.getElementById("pinInput");
+            const pinError = document.getElementById("pinError");
+
+            if (sessionStorage.getItem("valobike_unlocked") === "1") {
+                if (lockScreen) lockScreen.classList.add("hidden");
+            }
+            if (pinForm && pinInput && lockScreen) {
+                pinForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    if (pinInput.value.trim() === ACCESS_PIN) {
+                        sessionStorage.setItem("valobike_unlocked", "1");
+                        lockScreen.classList.add("hidden");
+                        if (pinError) pinError.classList.add("hidden");
+                    } else {
+                        if (pinError) pinError.classList.remove("hidden");
+                        pinInput.value = "";
+                        pinInput.focus();
+                    }
+                });
+            }
+
             initBrandsDatalist();
             renderPacks(); renderFrais(); renderCustomFrais(); renderAdsList(); renderAll();
 
