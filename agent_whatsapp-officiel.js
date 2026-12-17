@@ -558,7 +558,7 @@ function buildFormattedQuoteFromState(v, aiMarket, introText) {
     if (introText) lines.push(introText, "");
 
     lines.push(
-        `🏍️ *CALCULOKAZ — ${v.marque} ${v.modele}* (${v.annee} • ${formatKm(v.km)} km)`
+        `🏍️ * ${v.marque} ${v.modele}* (${v.annee} • ${formatKm(v.km)} km)`
     );
 
     if (v.packs && v.packs.length > 0) {
