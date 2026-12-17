@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * CALCULOKAZ — CHATBOT CONVERSATIONNEL WHATSAPP IA (ByStram)
+ * VALO BIKE — CHATBOT CONVERSATIONNEL WHATSAPP IA (ByStram)
  * Concessions Laurent Lachkar : Nice • Cannes • Saint-Laurent-du-Var
  * ============================================================================
  * Ce que fait ce chatbot :
@@ -48,7 +48,7 @@ const conversationSessions = new Map();
 const SESSION_TTL_MS = 30 * 60 * 1000;
 
 /* ============================================================================
-   1. RÉFÉRENTIEL MARCHÉ CALIBRÉ (BAS DE MARCHÉ SAIN HORS ACCIDENTÉS)
+1. RÉFÉRENTIEL MARCHÉ CALIBRÉ (BAS DE MARCHÉ SAIN HORS ACCIDENTÉS)
    Format : [Marque, Modèle, AnnéeRef, KmRef, MoyenneBasLBC, MédianeLBC]
 ============================================================================ */
 const INTERNAL_BENCHMARKS = [
@@ -126,7 +126,7 @@ const INTERNAL_BENCHMARKS = [
 ];
 
 /* ============================================================================
-   2. BARÈME COMMERCIAL LAURENT LACHKAR (16 PALIERS)
+2. BARÈME COMMERCIAL LAURENT LACHKAR (16 PALIERS)
 ============================================================================ */
 const BAREME_LAURENT_LACHKAR = [
     [1700, 700],
@@ -183,7 +183,7 @@ function getSession(phone) {
 }
 
 /* ============================================================================
-   3. MOTEUR DE CALCUL FINANCIER & COTATION MARCHÉ
+3. MOTEUR DE CALCUL FINANCIER & COTATION MARCHÉ
 ============================================================================ */
 function normalizeTokens(str) {
     return (str || "")
@@ -314,7 +314,7 @@ function buildLeboncoinUrl(v) {
 }
 
 /* ============================================================================
-   4. CERVEAU CONVERSATIONNEL IA (GEMINI + GOOGLE SEARCH LEBONCOIN)
+4. CERVEAU CONVERSATIONNEL IA (GEMINI + GOOGLE SEARCH LEBONCOIN)
 ============================================================================ */
 async function askConversationalBot(session, userMessage) {
     if (!GEMINI_API_KEY) {
@@ -328,7 +328,7 @@ async function askConversationalBot(session, userMessage) {
 
     const currentStateJson = JSON.stringify(session.vehicleState);
 
-    const systemInstruction = `Tu es *CalculOkaz*, l'Assistant Chatbot Reprise VO officiel des concessions moto & scooter *Laurent Lachkar* (Nice, Cannes, Saint-Laurent-du-Var), conçu par *ByStram*.
+    const systemInstruction = `Tu es *Valo Bike*, l'Assistant Chatbot Reprise VO officiel des concessions moto & scooter *Laurent Lachkar* (Nice, Cannes, Saint-Laurent-du-Var), conçu par *ByStram*.
 Tu dialogues directement sur WhatsApp avec les commerciaux et acheteurs de la concession.
 
 TON RÔLE :
@@ -421,23 +421,25 @@ NOUVEAU MESSAGE DU VENDEUR :
 }
 
 /* ============================================================================
-   5. MOTEUR CONVERSATIONNEL LOCAL DE SECOURS (SANS CLÉ API)
+5. MOTEUR CONVERSATIONNEL LOCAL DE SECOURS (SANS CLÉ API)
 ============================================================================ */
 function fallbackConversationalEngine(session, userMessage) {
     const text = (userMessage || "").trim();
 
     if (/^(reset|nouveau|effacer|annuler)$/i.test(text)) {
         session.vehicleState = { marque: "", modele: "", annee: null, km: null, packs: [], frais: [], customMarginPct: null, customResalePrice: null };
-        return "🔄 Conversation réinitialisée ! Quel véhicule souhaitez-vous estimer ?";
+        return "Conversation réinitialisée ! Quel véhicule souhaitez-vous estimer ?";
     }
 
     if (/^(bonjour|salut|hello|aide|help|menu)\b/i.test(text) && text.length < 25) {
         return [
-            "👋 Bonjour ! Je suis *CalculOkaz*, votre assistant reprise VO Laurent Lachkar.",
-            "Posez-moi directement votre question, par exemple :",
+            "*-- VALO BIKE --*",
+            "Assistant reprise VO Laurent Lachkar.",
+            "──────────────",
+            "Posez directement votre question, par exemple :",
             "• _Combien je reprends un Honda Forza 125 de 2022 avec 12 000 km ?_",
             "• _Cote d'une BMW R 1300 GS 2024 9000 km full packs_",
-            "• Puis précisez ensuite : _« Et avec un pneu arrière et une révision ? »_"
+            "• Puis précisez : _« Et avec un pneu arrière et une révision ? »_"
         ].join("\n");
     }
 
@@ -505,12 +507,12 @@ function fallbackConversationalEngine(session, userMessage) {
     }
 
     if (!v.marque && !v.modele) {
-        return "Quel véhicule souhaitez-vous estimer ? (Indiquez la *marque*, le *modèle*, l'*année* et le *kilométrage*).";
+        return "Quel véhicule souhaitez-vous estimer ? (Indiquez la *marque*, le *modèle*, l'année et le *kilométrage*).";
     }
 
     if (!v.annee || v.km === null) {
         const missing = [];
-        if (!v.annee) missing.push("l'*année*");
+        if (!v.annee) missing.push("l'année");
         if (v.km === null) missing.push("le *kilométrage*");
         return `Noté pour *${v.marque} ${v.modele}* ! Pouvez-vous me préciser ${missing.join(" et ")} pour vous donner le prix exact ?`;
     }
@@ -558,40 +560,44 @@ function buildFormattedQuoteFromState(v, aiMarket, introText) {
     if (introText) lines.push(introText, "");
 
     lines.push(
-        `🏍️ * ${v.marque} ${v.modele}* (${v.annee} • ${formatKm(v.km)} km)`
+        `*-- ${v.marque.toUpperCase()} ${v.modele.toUpperCase()} --*`,
+        `${v.annee} · ${formatKm(v.km)} km`,
+        `──────────────`,
+        `*ANALYSE MARCHÉ*`,
+        `• Bas LBC sain : ${formatEuro(prixMin)} – ${formatEuro(moyBas)}`
     );
 
     if (v.packs && v.packs.length > 0) {
         const sign = packsDelta >= 0 ? "+" : "-";
-        lines.push(`📦 Packs : ${v.packs.map((p) => p.label).join(", ")} (*${sign}${formatEuro(Math.abs(packsDelta))}*)`);
+        lines.push(`• Packs (${v.packs.map((p) => p.label).join(", ")}) : ${sign}${formatEuro(Math.abs(packsDelta))}`);
     }
 
     lines.push(
-        `────────────────────`,
-        `📊 Bas marché LBC (hors accidentés) : *${formatEuro(prixMin)}* – *${formatEuro(moyBas)}*`,
-        `🎯 Prix revente cible : *${formatEuro(targetResale)}*`,
-        `💼 ${marginLabel} : *- ${formatEuro(marginEuro)}*`
+        `• Revente cible : *${formatEuro(targetResale)}*`,
+        `• ${marginLabel} : - ${formatEuro(marginEuro)}`
     );
 
     if (totalFrais > 0) {
-        lines.push(`🔧 Frais déduits : *- ${formatEuro(totalFrais)}* (${v.frais.map((f) => f.label).join(", ")})`);
+        lines.push(`• Frais (${v.frais.map((f) => f.label).join(", ")}) : - ${formatEuro(totalFrais)}`);
     }
 
     lines.push(
-        `────────────────────`,
-        `✅ *OFFRE REPRISE NETTE : ${formatEuro(netClient)}*`,
-        `💬 Ouverture : *${formatEuro(openOffer)}* | Plafond achat : *${formatEuro(maxOffer)}*`,
+        `──────────────`,
+        `💰 *REPRISE NETTE : ${formatEuro(netClient)}*`,
+        `▸ Ouverture : ${formatEuro(openOffer)}`,
+        `▸ Plafond : ${formatEuro(maxOffer)}`,
         ``,
-        `🔎 Annonces Leboncoin (Prix ↑) :`,
+        `🔗 _Annonces Leboncoin_`,
         buildLeboncoinUrl(v),
-        `_Posez une question pour ajuster (ex: « et avec 250 € de révision ? » ou « nouveau »)_`
+        ``,
+        `_Écris un ajustement (« +250 € révision ») ou « nouveau »_`
     );
 
     return lines.join("\n");
 }
 
 /* ============================================================================
-   6. ENVOI VIA L'API OFFICIELLE META WHATSAPP BUSINESS CLOUD
+6. ENVOI VIA L'API OFFICIELLE META WHATSAPP BUSINESS CLOUD
 ============================================================================ */
 async function sendMetaWhatsAppMessage(toPhone, textBody) {
     if (!WHATSAPP_TOKEN || !PHONE_NUMBER_ID) {
@@ -749,7 +755,7 @@ async function handleIncomingMessage(msg) {
         if (!GEMINI_API_KEY) {
             await sendMetaWhatsAppMessage(
                 fromPhone,
-                "🎙️ Pour utiliser les messages vocaux, ajoutez la variable *GEMINI_API_KEY* dans Render (aistudio.google.com)."
+                "Pour utiliser les messages vocaux, ajoutez la variable *GEMINI_API_KEY* dans Render (aistudio.google.com)."
             );
             return;
         }
@@ -758,7 +764,7 @@ async function handleIncomingMessage(msg) {
         if (!transcript) {
             await sendMetaWhatsAppMessage(
                 fromPhone,
-                "🎙️ Désolé, je n'ai pas réussi à entendre ce message vocal. Pouvez-vous répéter ou l'écrire ?"
+                "Désolé, je n'ai pas réussi à entendre ce message vocal. Pouvez-vous répéter ou l'écrire ?"
             );
             return;
         }
@@ -784,7 +790,7 @@ async function handleIncomingMessage(msg) {
 }
 
 /* ============================================================================
-   7. SERVEUR HTTP WEBHOOK
+7. SERVEUR HTTP WEBHOOK
 ============================================================================ */
 const server = http.createServer((req, res) => {
     const parsedUrl = url.parse(req.url, true);
@@ -793,7 +799,7 @@ const server = http.createServer((req, res) => {
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify({
             status: "online",
-            service: "CalculOkaz — Chatbot WhatsApp IA Reprise (Laurent Lachkar)",
+            service: "Valo Bike — Chatbot WhatsApp IA Reprise (Laurent Lachkar)",
             author: "ByStram"
         }));
         return;
@@ -852,7 +858,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
     console.log("==================================================================");
-    console.log("  CALCULOKAZ — CHATBOT WHATSAPP IA REPRISE (ByStram)");
+    console.log("  VALO BIKE — CHATBOT WHATSAPP IA REPRISE (ByStram)");
     console.log("  Port actif : " + PORT);
     console.log("==================================================================");
 });
