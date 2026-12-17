@@ -52,7 +52,7 @@
 </head>
 <body class="text-slate-100 min-h-screen flex flex-col antialiased overflow-x-hidden">
 
-    <!-- POP-UP DE VERROUILLAGE (SITE FLOUTÉ DERRIÈRE, CODE : 2210) -->
+    <!-- POP-UP DE VERROUILLAGE (CODE : 2210) -->
     <div id="pinLockScreen" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
         <div class="w-full max-w-[320px] sm:max-w-xs bg-[#12141a] border border-zinc-700/80 rounded-2xl p-5 sm:p-6 text-center shadow-2xl">
             <img
@@ -60,9 +60,7 @@
                 alt="VALO BIKE"
                 class="h-12 sm:h-14 w-auto mx-auto object-contain mb-4 select-none mix-blend-screen"
             >
-            <label for="pinInput" class="block text-sm font-bold text-white mb-3">
-                Mot de passe
-            </label>
+            <label for="pinInput" class="block text-sm font-bold text-white mb-3">Mot de passe</label>
             <form id="pinForm" class="space-y-3">
                 <input
                     type="password"
@@ -90,7 +88,7 @@
         </div>
     </div>
 
-    <!-- EN-TÊTE : Logos officiels Valo Bike & by Stram -->
+    <!-- EN-TÊTE -->
     <header class="bg-black border-b-2 border-red-600 sticky top-0 z-40 shadow-lg shadow-red-900/20">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
             <a href="#" class="flex items-center gap-2 shrink-0 min-w-0" aria-label="Valo Bike — Estimation & Reprise Moto">
@@ -101,6 +99,17 @@
                 >
             </a>
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button
+                    type="button"
+                    id="btnLockApp"
+                    title="Verrouiller l'accès"
+                    aria-label="Verrouiller l'accès"
+                    class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-zinc-900 hover:bg-red-600/20 border border-zinc-800 hover:border-red-500/60 text-zinc-400 hover:text-red-400 transition cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                    </svg>
+                </button>
                 <img
                     src="https://raw.githubusercontent.com/Valentinstram/calculokaz/main/logo%20by%20stram.jpeg"
                     alt="by Stram"
@@ -114,7 +123,7 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
 
-            <!-- COLONNE GAUCHE (5 colonnes) -->
+            <!-- COLONNE GAUCHE -->
             <div class="lg:col-span-5 space-y-4 sm:space-y-5">
 
                 <!-- 1. VÉHICULE À REPRENDRE -->
@@ -130,7 +139,6 @@
                     </div>
 
                     <div class="space-y-3.5">
-                        <!-- Marque -->
                         <div>
                             <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5" for="inputMarque">Marque</label>
                             <input type="text" id="inputMarque" list="datalistMarques" placeholder="Ex : BMW, Piaggio, Yamaha, Honda..."
@@ -151,7 +159,6 @@
                             </div>
                         </div>
 
-                        <!-- Modèle -->
                         <div>
                             <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5" for="inputModele">Modèle (1991 – 2026)</label>
                             <input type="text" id="inputModele" list="datalistModeles" placeholder="Sélectionnez une marque ou saisissez le modèle..."
@@ -160,7 +167,6 @@
                             <div class="flex flex-wrap gap-1.5 mt-2 max-h-24 overflow-y-auto pr-1" id="quickModelChips"></div>
                         </div>
 
-                        <!-- Année (35 dernières années : 1991-2026) & Kilométrage -->
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5" for="inputAnnee">Année (1991–2026)</label>
@@ -177,13 +183,14 @@
                             </div>
                         </div>
 
-                        <!-- PACKS INTELLIGENTS -->
+                        <!-- PACKS -->
                         <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-3">
                             <div class="flex items-center justify-between gap-2 mb-2">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                                     Packs &amp; Équipements <span id="packsBrandHint" class="text-red-400"></span>
                                 </span>
                                 <div class="flex items-center gap-2">
+                                    <span id="packsVetusteBadge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">-0 %</span>
                                     <span id="packsBadgeDelta" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">+0 €</span>
                                     <button type="button" id="btnFullPacks" class="hidden text-[11px] font-bold text-red-400 hover:text-red-300 transition cursor-pointer">Full Packs</button>
                                 </div>
@@ -191,7 +198,6 @@
                             <div id="packsChipsGrid" class="flex flex-wrap gap-1.5"></div>
                         </div>
 
-                        <!-- Boutons d'action -->
                         <div class="space-y-2 pt-1">
                             <button type="button" id="btnEstimer"
                                 class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white text-sm font-extrabold shadow-lg shadow-red-900/40 transition cursor-pointer">
@@ -215,10 +221,13 @@
                 <!-- 3. CONSOMMABLES & RÉVISIONS -->
                 <section class="bg-[#101216] border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl">
                     <div class="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
-                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
-                            <span class="inline-flex items-center justify-center w-6 h-5 rounded bg-red-600 text-[11px] font-black">3</span>
-                            Consommables &amp; Révisions
-                        </h2>
+                        <div>
+                            <h2 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                                <span class="inline-flex items-center justify-center w-6 h-5 rounded bg-red-600 text-[11px] font-black">3</span>
+                                Consommables &amp; Révisions
+                            </h2>
+                            <p class="text-[10px] text-zinc-500 mt-1">Astuce : cliquez sur un prix pour le modifier</p>
+                        </div>
                         <div class="flex items-center gap-2">
                             <span id="badgeTotalFrais" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">0 €</span>
                             <button type="button" id="btnResetFrais" class="text-xs font-semibold text-zinc-400 hover:text-red-400 transition cursor-pointer">0 €</button>
@@ -241,16 +250,19 @@
                 </section>
             </div>
 
-            <!-- COLONNE DROITE (7 colonnes) -->
+            <!-- COLONNE DROITE -->
             <div class="lg:col-span-7 space-y-4 sm:space-y-5">
 
-                <!-- 4. OFFRE DE REPRISE NETTE (HERO) -->
+                <!-- 4. OFFRE DE REPRISE NETTE -->
                 <section class="bg-gradient-to-br from-[#1a1215] via-[#111116] to-[#141418] border border-red-600/40 rounded-2xl p-4 sm:p-6 shadow-2xl relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-800 via-red-500 to-red-800"></div>
 
                     <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
                         <div>
-                            <h3 id="heroVehicule" class="text-xl font-black text-white tracking-tight">Prêt pour l'estimation</h3>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 id="heroVehicule" class="text-xl font-black text-white tracking-tight">Prêt pour l'estimation</h3>
+                                <span id="heroDemandBubble" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border transition"></span>
+                            </div>
                             <p id="heroSub" class="text-xs text-zinc-400 mt-0.5">Sélectionnez un véhicule à gauche et cliquez sur Estimer</p>
                         </div>
                         <button type="button" id="btnToggleClientMode"
@@ -313,10 +325,10 @@
                     </button>
                 </section>
 
-                <!-- 2A & 2B : MARCHÉ LEBONCOIN + LISTE D'ANNONCES TRIÉES PRIX CROISSANT -->
+                <!-- 2A & 2B -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
 
-                    <!-- 2A : SYNTHÈSE MARCHÉ LEBONCOIN -->
+                    <!-- 2A -->
                     <section class="bg-[#101216] border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl">
                         <div class="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
                             <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
@@ -341,7 +353,20 @@
                             </div>
                         </div>
 
-                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-3 mb-3">
+                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-2.5 mb-3">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Tension du marché (LBC)</span>
+                                <span id="liquidityBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Liquidité : —</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5" id="saturationButtons">
+                                <button type="button" data-sat="rare" class="sat-btn py-1.5 px-1.5 rounded-lg border text-[10px] font-bold transition cursor-pointer bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-emerald-500">🟢 Rare (0 %)</button>
+                                <button type="button" data-sat="normal" class="sat-btn py-1.5 px-1.5 rounded-lg border text-[10px] font-bold transition cursor-pointer bg-red-600/20 border-red-500 text-white">🟡 Équil. (-2,5 %)</button>
+                                <button type="button" data-sat="sature" class="sat-btn py-1.5 px-1.5 rounded-lg border text-[10px] font-bold transition cursor-pointer bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-red-500">🔴 Surchargé (-5 %)</button>
+                            </div>
+                            <p id="saturationHint" class="text-[10px] text-zinc-500 mt-1.5 leading-snug">Placement bas agressif pour rotation rapide.</p>
+                        </div>
+
+                        <div class="bg-[#0a0b0e] border border-zinc-800 rounded-xl p-3 mb-3 margin-sensitive">
                             <div class="flex justify-between text-[11px] text-zinc-400 mb-2">
                                 <span>Ajuster la moyenne basse LBC</span>
                                 <span id="sliderPctLabel" class="font-bold text-white">0 %</span>
@@ -353,6 +378,8 @@
                                     class="w-28 bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs font-bold text-white text-right outline-none focus:border-red-600">
                             </div>
                         </div>
+
+                        <div id="lbcKmInsight" class="hidden mb-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-snug"></div>
 
                         <a id="linkLbcCard" href="https://www.leboncoin.fr/recherche?category=3&search_in=subject&sort=price&order=asc" target="_blank" rel="noopener noreferrer"
                             class="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#18100a] hover:bg-orange-950/60 border border-orange-500/50 text-orange-200 text-xs font-bold transition">
@@ -374,25 +401,44 @@
                         </div>
                     </section>
 
-                    <!-- 2B : ANNONCES LEBONCOIN (PRIX CROISSANT) -->
+                    <!-- 2B : 5 VRAIES ANNONCES LEBONCOIN -->
                     <section class="bg-[#101216] border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col">
                         <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
-                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
-                                <span class="inline-flex items-center justify-center px-1.5 h-5 rounded bg-orange-600 text-[10px] font-black">2B</span>
-                                Repères LBC (Prix ↑)
-                            </h3>
-                            <span id="adsCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">0 repère</span>
+                            <div>
+                                <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                                    <span class="inline-flex items-center justify-center px-1.5 h-5 rounded bg-orange-600 text-[10px] font-black">2B</span>
+                                    5 Annonces Leboncoin (Prix ↑)
+                                </h3>
+                                <p id="adsSourceLabel" class="text-[10px] text-zinc-500 mt-0.5">Recherche en direct via Valo Bike API</p>
+                            </div>
+                            <span id="adsCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">0 annonce</span>
                         </div>
                         <div id="lbcAdsList" class="space-y-2 flex-1 max-h-72 overflow-y-auto pr-1">
-                            <p class="text-xs text-zinc-500 text-center py-6">Lancez une estimation pour afficher les repères triés par prix croissant.</p>
+                            <p class="text-xs text-zinc-500 text-center py-6">Lancez une estimation pour charger les 5 annonces Leboncoin les moins chères.</p>
                         </div>
                     </section>
                 </div>
+
+                <!-- HISTORIQUE RÉCENT -->
+                <section class="bg-[#101216] border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl margin-sensitive">
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                            <span class="inline-flex items-center justify-center w-6 h-5 rounded bg-zinc-800 text-[10px] font-black text-zinc-300">↺</span>
+                            Historique récent (10 dernières)
+                        </h3>
+                        <button type="button" id="btnClearHistory" class="text-[11px] font-semibold text-zinc-500 hover:text-red-400 transition cursor-pointer">
+                            Vider
+                        </button>
+                    </div>
+                    <div id="historyList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <p class="text-xs text-zinc-500 sm:col-span-2 py-2">Aucune estimation enregistrée pour le moment.</p>
+                    </div>
+                </section>
             </div>
         </div>
     </main>
 
-    <!-- POPUP MODERNE & SOBRE DA VALO BIKE : Aucune annonce en ligne -->
+    <!-- POPUP -->
     <div id="lbcWidenModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="relative overflow-hidden bg-[#101216] border border-zinc-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
             <div class="flex items-start justify-between gap-3 mb-4">
@@ -404,7 +450,7 @@
                     </span>
                     <div>
                         <h4 class="text-sm font-bold text-white tracking-tight">Aucune annonce en ligne</h4>
-                        <p class="text-[11px] text-zinc-500 mt-0.5">Critères stricts : année ±1 • km ±10 000</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Critères stricts : année ±1 • km ±5 000</p>
                     </div>
                 </div>
                 <button type="button" id="btnCloseLbcModal" aria-label="Fermer" class="w-7 h-7 flex items-center justify-center rounded-lg text-zinc-500 hover:text-white hover:bg-zinc-800/80 transition cursor-pointer text-lg leading-none">&times;</button>
@@ -429,16 +475,10 @@
         </div>
     </div>
 
-    <!-- NOTIFICATION TOAST -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
     <script>
-        /* =========================================================
-           1. RÉFÉRENTIEL MARCHÉ ÉLARGI (1991 – 2026)
-              Format : [Marque, Modèle, AnnéeRéf, KmRéf, MoyBasLBC, MédianeLBC]
-        ========================================================= */
         const INTERNAL_BENCHMARKS = [
-            // PIAGGIO
             ["Piaggio", "MP3 530 Exclusive", 2024, 6500, 8600, 9400],
             ["Piaggio", "MP3 500 HPE", 2021, 16000, 5200, 5900],
             ["Piaggio", "MP3 500 LT", 2014, 32000, 2900, 3400],
@@ -459,7 +499,6 @@
             ["Piaggio", "X-Evo 125", 2011, 26000, 1100, 1400],
             ["Piaggio", "Typhoon 50", 2016, 12000, 1100, 1350],
             ["Piaggio", "Zip 50", 2018, 9000, 1150, 1400],
-            // VESPA
             ["Vespa", "GTS 310", 2025, 3500, 5800, 6350],
             ["Vespa", "GTS 300", 2022, 11000, 4400, 5000],
             ["Vespa", "GTS 300", 2012, 24000, 2600, 3100],
@@ -472,7 +511,6 @@
             ["Vespa", "PX 125", 2005, 16000, 2700, 3200],
             ["Vespa", "PX 200", 1998, 22000, 3400, 4100],
             ["Vespa", "ET4 125", 2002, 22000, 1200, 1500],
-            // YAMAHA
             ["Yamaha", "T-MAX 560", 2022, 18000, 8900, 9900],
             ["Yamaha", "T-MAX 530", 2020, 35000, 6450, 7150],
             ["Yamaha", "T-MAX 530", 2014, 38000, 4500, 5200],
@@ -485,15 +523,11 @@
             ["Yamaha", "NMAX 125", 2021, 12000, 2350, 2750],
             ["Yamaha", "R1", 2017, 25000, 11800, 13200],
             ["Yamaha", "R1", 2007, 38000, 5800, 6700],
-            ["Yamaha", "R1", 1999, 45000, 4200, 4900],
             ["Yamaha", "R6", 2018, 20000, 9900, 11200],
-            ["Yamaha", "R6", 2006, 35000, 4800, 5600],
             ["Yamaha", "R7", 2022, 12000, 7200, 8000],
             ["Yamaha", "MT-10", 2021, 16000, 10200, 11400],
             ["Yamaha", "MT-09", 2022, 13000, 7400, 8300],
-            ["Yamaha", "MT-09", 2015, 24000, 5200, 5900],
             ["Yamaha", "MT-07", 2022, 13000, 5300, 6000],
-            ["Yamaha", "MT-07", 2015, 26000, 4000, 4600],
             ["Yamaha", "MT-125", 2021, 12000, 3400, 3900],
             ["Yamaha", "Tracer 9", 2022, 14000, 8900, 9900],
             ["Yamaha", "Tracer 900", 2018, 22000, 6800, 7600],
@@ -501,22 +535,8 @@
             ["Yamaha", "Ténéré 700", 2022, 14000, 7900, 8800],
             ["Yamaha", "XSR 900", 2022, 12000, 7900, 8800],
             ["Yamaha", "XSR 700", 2018, 16000, 5200, 5900],
-            ["Yamaha", "FZ6 Fazer", 2006, 38000, 2300, 2800],
-            ["Yamaha", "FZ8", 2012, 32000, 3800, 4400],
-            ["Yamaha", "FZ1", 2008, 38000, 4500, 5200],
-            ["Yamaha", "Fazer 600", 2001, 45000, 1750, 2200],
-            ["Yamaha", "TDM 900", 2006, 48000, 2700, 3300],
-            ["Yamaha", "XJ6", 2011, 30000, 3200, 3800],
-            ["Yamaha", "Diversion 600", 1998, 50000, 1300, 1700],
-            ["Yamaha", "XT 660", 2008, 32000, 3300, 3900],
-            ["Yamaha", "XJR 1300", 2005, 42000, 4400, 5200],
-            ["Yamaha", "TW 125", 2002, 20000, 1900, 2400],
-            ["Yamaha", "Booster / BW's 50", 2015, 14000, 1500, 1850],
-            // HONDA
             ["Honda", "Forza 125", 2022, 14000, 3700, 4200],
-            ["Honda", "Forza 125", 2016, 22000, 2600, 3100],
             ["Honda", "Forza 350", 2022, 13000, 4400, 5000],
-            ["Honda", "Forza 300", 2019, 18000, 3500, 4050],
             ["Honda", "Forza 750", 2022, 15000, 8100, 9000],
             ["Honda", "X-ADV 750", 2021, 18000, 8200, 9100],
             ["Honda", "ADV 350", 2023, 8500, 4800, 5400],
@@ -524,356 +544,75 @@
             ["Honda", "SH 125", 2020, 14000, 2500, 2950],
             ["Honda", "SH 350", 2022, 12000, 3950, 4500],
             ["Honda", "CB750 Hornet", 2023, 9500, 5500, 6200],
-            ["Honda", "CB600F Hornet", 2009, 32000, 3200, 3800],
-            ["Honda", "CB600F Hornet", 2001, 45000, 1900, 2400],
             ["Honda", "CB650R", 2021, 15000, 6200, 7000],
             ["Honda", "CB500F", 2019, 18000, 3900, 4450],
-            ["Honda", "CB500", 1998, 52000, 1400, 1800],
             ["Honda", "CB1000R", 2019, 18000, 7900, 8900],
-            ["Honda", "CB1000R", 2010, 35000, 4400, 5100],
-            ["Honda", "CBR 1000 RR", 2018, 18000, 11900, 13200],
-            ["Honda", "CBR 1000 RR", 2006, 38000, 4900, 5700],
-            ["Honda", "CBR 600 RR", 2007, 35000, 4800, 5600],
             ["Honda", "Africa Twin 1100", 2021, 20000, 10200, 11400],
-            ["Honda", "Africa Twin 1000", 2017, 28000, 7600, 8600],
-            ["Honda", "Africa Twin 750", 1997, 65000, 3600, 4400],
             ["Honda", "Transalp 750", 2023, 8000, 7800, 8600],
-            ["Honda", "Transalp 650", 2004, 52000, 2400, 2950],
-            ["Honda", "VFR 800", 2005, 50000, 2900, 3500],
-            ["Honda", "VFR 750", 1995, 60000, 2100, 2700],
-            ["Honda", "Deauville 700", 2008, 48000, 2600, 3200],
             ["Honda", "NT1100", 2022, 16000, 10400, 11600],
-            ["Honda", "Goldwing 1800", 2012, 48000, 13500, 15200],
-            ["Honda", "Varadero 125", 2008, 25000, 2100, 2600],
-            ["Honda", "Shadow 125", 2003, 22000, 2000, 2500],
-            // BMW
             ["BMW", "R 1300 GS", 2024, 9000, 17800, 19500],
             ["BMW", "R 1250 GS", 2021, 22000, 13500, 15000],
             ["BMW", "R 1200 GS", 2013, 45000, 7200, 8200],
-            ["BMW", "R 1200 GS", 2006, 62000, 4800, 5600],
-            ["BMW", "R 1150 GS", 2001, 75000, 3600, 4300],
-            ["BMW", "R 1100 GS", 1996, 85000, 2900, 3500],
             ["BMW", "R 1250 RT", 2021, 22000, 14800, 16400],
-            ["BMW", "R 1200 RT", 2010, 58000, 5800, 6700],
             ["BMW", "R nineT", 2017, 18000, 8600, 9600],
             ["BMW", "S 1000 RR", 2021, 14000, 15200, 16900],
-            ["BMW", "S 1000 RR", 2011, 32000, 8200, 9300],
             ["BMW", "S 1000 XR", 2021, 18000, 12800, 14200],
-            ["BMW", "S 1000 R", 2021, 15000, 10900, 12100],
             ["BMW", "F 900 R", 2022, 13000, 6200, 7000],
             ["BMW", "F 900 XR", 2021, 16000, 7400, 8300],
-            ["BMW", "F 800 GS", 2012, 38000, 4900, 5700],
-            ["BMW", "F 800 R", 2013, 30000, 3600, 4200],
-            ["BMW", "F 650 GS", 2004, 42000, 2400, 2950],
             ["BMW", "C 400 GT", 2022, 12000, 5400, 6100],
-            ["BMW", "C 650 GT", 2016, 26000, 4300, 5000],
-            ["BMW", "C 600 Sport", 2013, 32000, 2900, 3500],
-            ["BMW", "K 1200 S", 2006, 48000, 3900, 4600],
-            ["BMW", "K 1600 GT", 2015, 42000, 9800, 11100],
-            // TRIUMPH
+            ["BMW", "CE 04", 2023, 6000, 9400, 10500],
             ["Triumph", "Bonneville T120", 2019, 16000, 8200, 9200],
             ["Triumph", "Bonneville T100", 2014, 20000, 5300, 6000],
-            ["Triumph", "Bonneville 865", 2009, 24000, 4400, 5100],
             ["Triumph", "Street Twin 900", 2018, 16000, 6100, 6900],
             ["Triumph", "Street Triple 765", 2022, 13000, 7400, 8300],
-            ["Triumph", "Street Triple 675", 2012, 28000, 4400, 5100],
             ["Triumph", "Speed Triple 1200", 2022, 12000, 12400, 13800],
-            ["Triumph", "Speed Triple 1050", 2011, 32000, 5100, 5900],
-            ["Triumph", "Speed Triple 955", 2003, 42000, 3200, 3900],
             ["Triumph", "Tiger 900", 2022, 15000, 9200, 10200],
-            ["Triumph", "Tiger 800", 2014, 34000, 5200, 6000],
             ["Triumph", "Trident 660", 2022, 12000, 5400, 6100],
-            ["Triumph", "Rocket 3", 2021, 14000, 14800, 16400],
-            // DUCATI
             ["Ducati", "Monster 937", 2022, 12000, 8200, 9100],
             ["Ducati", "Monster 821", 2019, 18000, 6400, 7200],
-            ["Ducati", "Monster 796", 2012, 24000, 4700, 5400],
-            ["Ducati", "Monster 696", 2010, 26000, 3800, 4400],
-            ["Ducati", "Monster 600", 1999, 38000, 2400, 3000],
             ["Ducati", "Scrambler 800", 2018, 16000, 5600, 6300],
             ["Ducati", "Multistrada V4", 2022, 16000, 15800, 17500],
-            ["Ducati", "Multistrada 1200", 2013, 36000, 6600, 7500],
             ["Ducati", "Panigale V4", 2021, 12000, 18200, 20200],
-            ["Ducati", "Panigale 959", 2017, 18000, 10800, 12000],
             ["Ducati", "Hypermotard 950", 2020, 14000, 9200, 10200],
             ["Ducati", "Diavel 1260", 2020, 16000, 13800, 15300],
-            // KAWASAKI
             ["Kawasaki", "Z900", 2022, 14000, 6700, 7500],
             ["Kawasaki", "Z900RS", 2020, 14000, 8400, 9400],
-            ["Kawasaki", "Z800", 2015, 26000, 4700, 5400],
-            ["Kawasaki", "Z750", 2010, 30000, 3300, 3850],
             ["Kawasaki", "Z650", 2022, 14000, 4900, 5500],
-            ["Kawasaki", "Z1000", 2014, 28000, 6200, 7000],
-            ["Kawasaki", "ER-6n", 2011, 30000, 2800, 3350],
-            ["Kawasaki", "ER-5", 2002, 42000, 1300, 1700],
-            ["Kawasaki", "ZX-10R", 2019, 18000, 11400, 12700],
-            ["Kawasaki", "ZX-6R", 2009, 32000, 5200, 6000],
             ["Kawasaki", "Ninja 650", 2020, 16000, 4800, 5500],
-            ["Kawasaki", "Ninja 400", 2020, 14000, 4200, 4800],
             ["Kawasaki", "Versys 650", 2021, 16000, 5200, 5900],
-            ["Kawasaki", "W800", 2014, 18000, 4800, 5500],
-            ["Kawasaki", "Zephyr 750", 1995, 48000, 2900, 3600],
-            // SUZUKI
             ["Suzuki", "SV 650", 2022, 13000, 4700, 5300],
-            ["Suzuki", "SV 650", 2005, 38000, 2200, 2700],
             ["Suzuki", "GSX-S 1000", 2022, 14000, 8500, 9500],
             ["Suzuki", "GSX-S 750", 2019, 18000, 5800, 6500],
-            ["Suzuki", "GSX-R 1000", 2017, 20000, 10200, 11400],
-            ["Suzuki", "GSX-R 750", 2008, 32000, 5200, 6000],
-            ["Suzuki", "GSX-R 600", 2007, 34000, 4600, 5300],
-            ["Suzuki", "Hayabusa 1300", 2008, 38000, 6400, 7400],
-            ["Suzuki", "Bandit 650", 2009, 36000, 2600, 3150],
-            ["Suzuki", "Bandit 600", 1999, 48000, 1600, 2050],
-            ["Suzuki", "Bandit 1200", 2003, 52000, 2700, 3300],
-            ["Suzuki", "Gladius 650", 2012, 26000, 3100, 3650],
             ["Suzuki", "V-Strom 650", 2017, 22000, 4600, 5250],
-            ["Suzuki", "Burgman 650", 2015, 28000, 4200, 4900],
             ["Suzuki", "Burgman 400", 2022, 13000, 4700, 5350],
-            ["Suzuki", "Burgman 125", 2015, 20000, 1600, 1950],
-            // APRILIA & MOTO GUZZI
             ["Aprilia", "RS 660", 2022, 12000, 7500, 8300],
             ["Aprilia", "Tuono 660", 2022, 11500, 7000, 7800],
-            ["Aprilia", "Tuono V4", 2021, 16000, 11200, 12600],
-            ["Aprilia", "RSV4", 2017, 18000, 10400, 11600],
-            ["Aprilia", "Shiver 750", 2012, 28000, 3100, 3700],
             ["Aprilia", "SR GT 125", 2023, 8500, 2500, 2950],
             ["Moto Guzzi", "V7 Stone", 2022, 11000, 6100, 6900],
-            ["Moto Guzzi", "V7 Classic", 2012, 22000, 4100, 4700],
             ["Moto Guzzi", "V85 TT", 2021, 16000, 7400, 8300],
-            ["Moto Guzzi", "Stelvio", 2024, 6000, 12500, 13800],
-            ["Moto Guzzi", "California 1100", 2002, 48000, 4200, 5000],
-            // KTM, KYMCO, PEUGEOT, HARLEY-DAVIDSON, ROYAL ENFIELD, SYM
             ["KTM", "1290 Super Duke R", 2021, 15000, 11600, 12900],
             ["KTM", "890 Duke", 2022, 12000, 7200, 8000],
-            ["KTM", "790 Duke", 2019, 18000, 5800, 6500],
-            ["KTM", "690 Duke", 2015, 22000, 4200, 4850],
             ["KTM", "390 Duke", 2021, 14000, 3400, 3950],
             ["KTM", "125 Duke", 2020, 12000, 3100, 3600],
             ["Kymco", "AK 550", 2021, 16000, 5200, 5900],
             ["Kymco", "CV3 550", 2023, 9000, 7600, 8500],
-            ["Kymco", "Xciting 400", 2019, 18000, 3200, 3750],
-            ["Kymco", "Downtown 125", 2018, 18000, 1950, 2350],
             ["Peugeot", "Metropolis 400", 2022, 13000, 4900, 5600],
-            ["Peugeot", "Metropolis 400", 2015, 24000, 2700, 3250],
-            ["Peugeot", "Satelis 125", 2013, 22000, 1250, 1550],
-            ["Peugeot", "Django 125", 2020, 10000, 2100, 2500],
             ["Harley-Davidson", "Sportster 883", 2016, 20000, 6800, 7800],
             ["Harley-Davidson", "Iron 883", 2018, 16000, 7600, 8600],
             ["Harley-Davidson", "Forty-Eight 1200", 2017, 16000, 9200, 10400],
             ["Harley-Davidson", "Nightster 975", 2023, 8000, 10800, 12000],
             ["Harley-Davidson", "Sportster S 1250", 2022, 10000, 12900, 14300],
             ["Harley-Davidson", "Street Bob 114", 2022, 12000, 13400, 14800],
-            ["Harley-Davidson", "Street Bob 107", 2019, 18000, 11400, 12600],
             ["Harley-Davidson", "Low Rider S 117", 2023, 10000, 17800, 19600],
-            ["Harley-Davidson", "Low Rider S 114", 2021, 14000, 15400, 17100],
-            ["Harley-Davidson", "Low Rider ST 117", 2023, 10000, 19200, 21200],
-            ["Harley-Davidson", "Fat Bob 114", 2021, 14000, 15200, 16800],
             ["Harley-Davidson", "Fat Boy 114", 2020, 16000, 16200, 18000],
             ["Harley-Davidson", "Breakout 117", 2023, 9000, 21500, 23800],
-            ["Harley-Davidson", "Breakout 114", 2020, 14000, 18200, 20200],
-            ["Harley-Davidson", "Heritage Classic 114", 2021, 16000, 17800, 19600],
-            ["Harley-Davidson", "Road King Special 114", 2021, 16000, 19500, 21500],
             ["Harley-Davidson", "Street Glide 114", 2021, 18000, 21200, 23500],
-            ["Harley-Davidson", "Street Glide Special 114", 2022, 15000, 23500, 25800],
-            ["Harley-Davidson", "Road Glide Special 114", 2022, 15000, 24200, 26500],
-            ["Harley-Davidson", "Electra Glide", 2014, 42000, 13800, 15400],
             ["Harley-Davidson", "Pan America 1250", 2022, 14000, 12800, 14200],
-            ["Harley-Davidson", "V-Rod", 2012, 26000, 11800, 13200],
-            ["Harley-Davidson", "Dyna Street Bob", 2013, 28000, 9600, 10800],
-            ["Harley-Davidson", "Softail Slim", 2016, 22000, 12600, 14000],
             ["Royal Enfield", "Interceptor 650", 2021, 12000, 4400, 5000],
-            ["Royal Enfield", "Continental GT 650", 2021, 10000, 4600, 5200],
-            ["Royal Enfield", "Himalayan 411", 2021, 14000, 3200, 3700],
-            ["Sym", "Maxsym TL 508", 2022, 12000, 5200, 5900],
-            ["Sym", "Jet 14 125", 2021, 10000, 1650, 1950],
-            // FANTIC
-            ["Fantic", "Caballero 500 Scrambler", 2022, 9000, 4400, 5000],
-            ["Fantic", "Caballero 500 Rally", 2022, 9500, 4600, 5250],
-            ["Fantic", "Caballero 125 Scrambler", 2022, 8500, 3300, 3800],
-            ["Fantic", "Caballero 700", 2023, 6000, 6800, 7600],
-            ["Fantic", "XEF 250", 2022, 4500, 5400, 6100],
-            ["Fantic", "XMF 125 Motard", 2022, 8000, 3400, 3900],
-            ["Fantic", "XM 50 Performance", 2022, 6500, 2200, 2600],
-            // CFMOTO
-            ["CFMoto", "800MT Touring", 2023, 8500, 7600, 8500],
-            ["CFMoto", "800MT Explore", 2024, 5000, 8600, 9500],
-            ["CFMoto", "800NK", 2024, 4500, 5800, 6500],
-            ["CFMoto", "700CL-X Heritage", 2022, 10000, 4400, 5000],
-            ["CFMoto", "700CL-X Sport", 2022, 9000, 4600, 5200],
-            ["CFMoto", "650MT", 2022, 12000, 3900, 4450],
-            ["CFMoto", "650NK", 2022, 12000, 3400, 3900],
-            ["CFMoto", "450SR", 2023, 7000, 4600, 5200],
-            ["CFMoto", "450NK", 2024, 4000, 4200, 4800],
             ["CFMoto", "450MT", 2024, 4000, 5100, 5750],
-            ["CFMoto", "300NK", 2022, 10000, 2600, 3050],
-            // ZERO MOTORCYCLES
-            ["Zero", "SR/F", 2022, 10000, 11800, 13200],
-            ["Zero", "SR/S", 2022, 10000, 12200, 13600],
-            ["Zero", "SR 14.4", 2021, 12000, 8900, 9900],
-            ["Zero", "DSR/X", 2023, 6000, 15200, 16900],
-            ["Zero", "DSR 14.4", 2021, 12000, 8400, 9400],
-            ["Zero", "DS 7.2", 2021, 10000, 6200, 7000],
-            ["Zero", "FXE", 2022, 7000, 7400, 8300],
-            ["Zero", "FX 7.2", 2020, 9000, 5800, 6600],
-            ["Zero", "S 11kW", 2022, 9500, 7900, 8800],
-            // INDIAN
-            ["Indian", "Scout Bobber", 2021, 12000, 10400, 11600],
-            ["Indian", "Scout", 2020, 14000, 9800, 10900],
-            ["Indian", "FTR 1200", 2021, 12000, 9900, 11100],
-            ["Indian", "Chief Dark Horse", 2022, 10000, 13800, 15300],
-            ["Indian", "Chieftain", 2020, 18000, 18200, 20200],
-            ["Indian", "Challenger", 2021, 15000, 21500, 23800],
-            ["Indian", "Springfield", 2019, 20000, 15600, 17400],
-            // BENELLI
-            ["Benelli", "TRK 502 X", 2022, 12000, 4200, 4800],
-            ["Benelli", "TRK 502", 2021, 14000, 3800, 4350],
-            ["Benelli", "TRK 702 X", 2024, 5500, 5800, 6500],
-            ["Benelli", "Leoncino 500", 2022, 11000, 3600, 4150],
-            ["Benelli", "Leoncino 800", 2023, 7000, 5200, 5900],
-            ["Benelli", "752S", 2021, 12000, 4400, 5000],
-            ["Benelli", "TNT 125", 2022, 8500, 1950, 2300],
-            // HUSQVARNA
-            ["Husqvarna", "Svartpilen 401", 2022, 10000, 3600, 4150],
-            ["Husqvarna", "Vitpilen 401", 2022, 9500, 3500, 4050],
-            ["Husqvarna", "Svartpilen 701", 2020, 14000, 5400, 6100],
-            ["Husqvarna", "Svartpilen 125", 2022, 8500, 3100, 3600],
-            ["Husqvarna", "701 Supermoto", 2022, 9000, 7800, 8700],
-            ["Husqvarna", "701 Enduro", 2022, 10000, 7600, 8500],
-            ["Husqvarna", "Norden 901", 2022, 12000, 9400, 10500],
-            ["Husqvarna", "TE 300", 2022, 4000, 6900, 7700],
-            // BETA, SHERCO, GASGAS
-            ["Beta", "RR 300", 2022, 3500, 5800, 6500],
-            ["Beta", "RR 125 Motard", 2022, 8000, 3200, 3700],
-            ["Beta", "RR 50 Motard", 2022, 6500, 2200, 2600],
-            ["Sherco", "300 SEF", 2022, 3500, 6200, 7000],
-            ["Sherco", "50 SM-R", 2022, 6000, 2400, 2800],
-            ["GasGas", "SM 700", 2023, 6000, 7900, 8800],
-            ["GasGas", "ES 700", 2023, 6500, 7700, 8600],
-            ["GasGas", "EC 300", 2022, 3500, 6400, 7200],
-            // VOGE, ZONTES, QJMOTO, KOVE
-            ["Voge", "525DSX", 2023, 7000, 4600, 5200],
-            ["Voge", "500DSX", 2022, 10000, 3900, 4450],
-            ["Voge", "500R", 2022, 10000, 3400, 3900],
-            ["Voge", "300 Rally", 2023, 6000, 3100, 3600],
-            ["Voge", "900DSX", 2024, 4000, 8400, 9300],
-            ["Zontes", "125 Scrambler", 2022, 8500, 2300, 2700],
-            ["Zontes", "125 Roadster", 2022, 9000, 2200, 2600],
-            ["Zontes", "350T", 2023, 8000, 3900, 4450],
-            ["Zontes", "350D", 2023, 7000, 3600, 4150],
-            ["QJMoto", "SRT 800 X", 2023, 7500, 6200, 7000],
-            ["QJMoto", "SRT 550 X", 2023, 7500, 4400, 5000],
-            ["Kove", "450 Rally", 2024, 3500, 7200, 8000],
-            ["Kove", "800X Pro", 2024, 3000, 7800, 8700],
-            // BRIXTON, MASH, F.B MONDIAL, MV AGUSTA, ENERGICA
-            ["Brixton", "Cromwell 125", 2022, 8000, 1750, 2100],
-            ["Brixton", "Cromwell 1200", 2023, 6000, 6800, 7600],
-            ["Brixton", "Crossfire 500", 2022, 9500, 3800, 4350],
-            ["Mash", "Seventy 125", 2021, 9000, 1300, 1600],
-            ["Mash", "Five Hundred 400", 2020, 12000, 2400, 2850],
-            ["Mash", "X-Ride 650", 2022, 8000, 3500, 4050],
-            ["F.B Mondial", "HPS 125", 2022, 8500, 2400, 2850],
-            ["F.B Mondial", "Piega 125", 2023, 6000, 2900, 3350],
-            ["MV Agusta", "Brutale 800", 2020, 14000, 8900, 9900],
-            ["MV Agusta", "Dragster 800 RR", 2021, 12000, 12400, 13800],
-            ["MV Agusta", "F3 800", 2020, 13000, 11800, 13200],
-            ["MV Agusta", "Turismo Veloce 800", 2020, 18000, 10200, 11400],
-            ["Energica", "Eva Ribelle", 2022, 9000, 14800, 16400],
-            ["Energica", "Experia", 2023, 6000, 18500, 20500],
-            // COMPLÉMENTS ÉLECTRIQUES & SCOOTERS URBAINS
-            ["BMW", "CE 04", 2023, 6000, 9400, 10500],
-            ["BMW", "CE 02", 2024, 2500, 5600, 6300],
-            ["BMW", "C Evolution", 2018, 18000, 6800, 7600],
-            ["NIU", "NQi GTS", 2022, 6500, 2300, 2700],
-            ["NIU", "MQi GT", 2022, 6000, 1950, 2300],
-            ["Super Soco", "TC Max", 2022, 6500, 2700, 3150],
-            ["Super Soco", "CPx", 2022, 6000, 2600, 3050],
-            ["Silence", "S01", 2022, 7500, 3400, 3950],
-            ["Silence", "S01+", 2023, 5000, 4200, 4800],
-            ["Horwin", "SK3", 2023, 4500, 2600, 3050],
-            ["Horwin", "EK3", 2022, 6000, 2400, 2850],
-            ["Sur-Ron", "Light Bee X", 2023, 2500, 3400, 3900],
-            ["Sur-Ron", "Ultra Bee", 2023, 2000, 5200, 5850],
-            ["Talaria", "Sting R", 2023, 2500, 3600, 4150],
-            ["Stark", "Varg", 2024, 1000, 9800, 10900],
-            ["Lambretta", "V125 Special", 2022, 7000, 2300, 2700],
-            ["Lambretta", "G350", 2023, 4500, 4900, 5500],
-            ["Italjet", "Dragster 125", 2023, 4500, 3900, 4450],
-            ["Italjet", "Dragster 200", 2023, 4000, 4400, 4950],
-            ["Malaguti", "Madison 125", 2022, 8000, 2100, 2500],
-            ["Malaguti", "Dune 125", 2022, 7500, 2200, 2600],
-            ["Orcal", "Astor 125", 2021, 9000, 1450, 1750],
-            ["Orcal", "SK01 125", 2022, 7500, 2100, 2500],
-            // MOTO MORINI, SWM, KEEWAY, RIEJU, DERBI, GILERA, MBK
-            ["Moto Morini", "X-Cape 650", 2023, 8500, 5400, 6100],
-            ["Moto Morini", "Seiemmezzo STR", 2023, 6000, 4800, 5400],
-            ["SWM", "Gran Milano 440", 2020, 10000, 2600, 3050],
-            ["SWM", "Six Days 500", 2022, 8000, 3400, 3900],
-            ["Keeway", "RKF 125", 2022, 8000, 1650, 1950],
-            ["Keeway", "K-Light 125", 2021, 9000, 1550, 1850],
-            ["Rieju", "MRT 50 Pro", 2022, 6500, 2300, 2700],
-            ["Rieju", "Century 125", 2022, 8000, 2600, 3050],
-            ["Rieju", "Aventura 500", 2024, 4000, 5600, 6300],
-            ["Derbi", "Senda 50 DRD", 2018, 12000, 1550, 1900],
-            ["Derbi", "Mulhacen 125", 2010, 18000, 1400, 1750],
-            ["Gilera", "GP 800", 2010, 34000, 3200, 3850],
-            ["Gilera", "Fuoco 500", 2012, 32000, 2400, 2950],
-            ["Gilera", "Runner 125", 2010, 22000, 1400, 1750],
-            ["Gilera", "SMT 50", 2018, 12000, 1600, 1950],
-            ["MBK", "Booster 50", 2015, 14000, 1550, 1900],
-            ["MBK", "Nitro 50", 2015, 14000, 1400, 1750],
-            ["MBK", "Skycruiser 125", 2012, 24000, 1700, 2100],
-            ["MBK", "Evolis 125", 2015, 20000, 1850, 2250],
-            // CUSTOMS, NÉO-RÉTRO & COLLECTION
-            ["Hyosung", "Aquila 125", 2022, 8000, 2600, 3050],
-            ["Hyosung", "Bobber GV 300", 2022, 7000, 3400, 3950],
-            ["Leonart", "Daytona 125", 2021, 8000, 2500, 2950],
-            ["Bullit", "Hero 125", 2021, 8500, 1750, 2100],
-            ["Bluroc", "Hero 125", 2022, 7000, 1850, 2200],
-            ["Magpower", "Legenders 125", 2022, 7000, 2400, 2850],
-            ["Buell", "XB12S Lightning", 2007, 32000, 5800, 6800],
-            ["Buell", "XB9SX", 2006, 36000, 4800, 5600],
-            ["Victory", "Vegas 8-Ball", 2013, 28000, 8900, 10200],
-            ["Victory", "Gunner", 2015, 24000, 9800, 11200],
-            ["Norton", "Commando 961", 2016, 12000, 11500, 13000],
-            ["Cagiva", "Mito 125", 2000, 24000, 3200, 3900],
-            ["Cagiva", "Raptor 650", 2003, 38000, 2100, 2600],
-            ["Bimota", "Tesi H2", 2021, 5000, 42000, 46000],
-            ["Ural", "Ranger 750", 2018, 18000, 12800, 14500],
-            // COMPLÉMENTS MARQUES MAJEURES
-            ["Honda", "CMX 500 Rebel", 2021, 12000, 4800, 5400],
-            ["Honda", "CMX 1100 Rebel", 2022, 10000, 8200, 9100],
-            ["Honda", "CL500", 2023, 6000, 5100, 5750],
-            ["Honda", "CB1000 Hornet", 2025, 3000, 9400, 10400],
-            ["Honda", "Dax 125", 2023, 4000, 3400, 3850],
-            ["Honda", "Monkey 125", 2022, 6000, 3200, 3650],
-            ["Yamaha", "MT-09 SP", 2022, 12000, 8800, 9700],
-            ["Yamaha", "Tracer 9 GT", 2022, 14000, 10800, 12000],
-            ["Yamaha", "R3", 2021, 12000, 4200, 4800],
-            ["Yamaha", "R125", 2021, 12000, 3600, 4150],
-            ["Kawasaki", "Z900 SE", 2023, 9000, 8400, 9300],
-            ["Kawasaki", "Z500", 2024, 4000, 4900, 5500],
-            ["Kawasaki", "Eliminator 500", 2024, 4000, 5200, 5800],
-            ["Kawasaki", "ZX-4RR", 2024, 4500, 7900, 8800],
-            ["Suzuki", "GSX-8S", 2023, 7000, 6600, 7350],
-            ["Suzuki", "GSX-8R", 2024, 4500, 7600, 8450],
-            ["Suzuki", "V-Strom 800 DE", 2023, 7500, 8400, 9350],
-            ["Suzuki", "GSX-S 1000 GX", 2024, 5000, 13400, 14800],
-            ["Triumph", "Speed 400", 2024, 4000, 4600, 5150],
-            ["Triumph", "Scrambler 400 X", 2024, 4000, 4900, 5500],
-            ["Triumph", "Daytona 660", 2024, 4000, 7800, 8650],
-            ["Triumph", "Tiger Sport 660", 2022, 12000, 6800, 7600],
-            ["Ducati", "Hypermotard 698 Mono", 2024, 4000, 10800, 12000],
-            ["Ducati", "DesertX", 2023, 8500, 12800, 14200],
-            ["Ducati", "Streetfighter V4", 2022, 10000, 16800, 18600],
-            ["Ducati", "Streetfighter V2", 2022, 10000, 13400, 14800],
-            ["KTM", "990 Duke", 2024, 4000, 11400, 12600],
-            ["KTM", "1390 Super Duke R", 2024, 4000, 17800, 19600],
-            ["KTM", "890 Adventure", 2022, 12000, 9600, 10700],
-            ["Aprilia", "RS 457", 2024, 4000, 5800, 6500],
-            ["Aprilia", "Tuareg 660", 2022, 12000, 8600, 9600]
+            ["CFMoto", "800MT Touring", 2023, 8500, 7600, 8500]
         ];
 
-        // Construire automatiquement la liste de marques & modèles depuis le référentiel
         const ALL_BRANDS = [...new Set(INTERNAL_BENCHMARKS.map(r => r[0]))];
         const MODELS_BY_BRAND = {};
         INTERNAL_BENCHMARKS.forEach(([brand, model]) => {
@@ -940,21 +679,122 @@
             { id: "ct", label: "Contrôle Technique", amount: 75 }
         ];
 
+        const HISTORY_KEY = "valobike_history_v1";
+
+        const TOP_SALES_FRANCE = [
+            { k: ["forza", "125"], label: "Best-seller • N°1 Scooter", tier: "hot", adj: 0 },
+            { k: ["xmax", "125"], label: "Best-seller • Top 2 Scooter", tier: "hot", adj: 0 },
+            { k: ["x-max", "125"], label: "Best-seller • Top 2 Scooter", tier: "hot", adj: 0 },
+            { k: ["r", "1300", "gs"], label: "Best-seller • N°1 Moto", tier: "hot", adj: 0 },
+            { k: ["r", "1250", "gs"], label: "Forte demande • Trail", tier: "hot", adj: 0 },
+            { k: ["hornet", "750"], label: "Best-seller • Top 2 Moto", tier: "hot", adj: 0 },
+            { k: ["tmax", "560"], label: "Forte demande • Top 3 Scooter", tier: "hot", adj: 0 },
+            { k: ["t-max", "560"], label: "Forte demande • Top 3 Scooter", tier: "hot", adj: 0 },
+            { k: ["tracer", "9"], label: "Forte demande • Top 3 Moto", tier: "hot", adj: 0 },
+            { k: ["z900"], label: "Forte demande • Top 4 Moto", tier: "hot", adj: 0 },
+            { k: ["mt-07"], label: "Best-seller • Top 5 Moto", tier: "hot", adj: 0 },
+            { k: ["tenere", "700"], label: "Forte demande • Trail", tier: "hot", adj: 0 },
+            { k: ["x-adv", "750"], label: "Forte demande • Scooter", tier: "hot", adj: 0 },
+            { k: ["pcx", "125"], label: "Forte demande • 125", tier: "hot", adj: 0 },
+            { k: ["nmax", "125"], label: "Forte demande • 125", tier: "hot", adj: 0 },
+            { k: ["forza", "350"], label: "Forte demande • GT", tier: "hot", adj: 0 },
+            { k: ["adv", "350"], label: "Forte demande • GT", tier: "hot", adj: 0 },
+            { k: ["transalp", "750"], label: "Forte demande • Trail", tier: "hot", adj: 0 },
+            { k: ["mt-09"], label: "Forte demande • Roadster", tier: "hot", adj: 0 },
+            { k: ["450", "mt"], label: "Forte demande • Trail", tier: "hot", adj: 0 },
+            { k: ["mp3", "350"], label: "Forte demande • 3-roues", tier: "hot", adj: 0 },
+            { k: ["mp3", "400"], label: "Forte demande • 3-roues", tier: "hot", adj: 0 },
+            { k: ["mp3", "530"], label: "Forte demande • 3-roues", tier: "hot", adj: 0 },
+            { k: ["cv3", "550"], label: "Forte demande • 3-roues", tier: "hot", adj: 0 },
+            { k: ["street", "triple", "765"], label: "Forte demande • Roadster", tier: "hot", adj: 0 },
+            { k: ["africa", "twin"], label: "Forte demande • Trail", tier: "hot", adj: 0 }
+        ];
+
+        const SATURATION_LEVELS = {
+            rare: { pct: 0, label: "Marché rare : on reste sur le bas sain sans brader (0 %)." },
+            normal: { pct: -2.5, label: "Marché équilibré : léger cran sous la moy. basse (-2,5 %) pour vendre vite." },
+            sature: { pct: -5, label: "Marché surchargé : prix d'attaque en haut du tri Prix ↑ (-5 %)." }
+        };
+
         const state = {
             clientMode: false, hasEstimated: false,
             marque: "", modele: "", annee: "", km: "",
             lbcAds: [], lbcMinBase: 0, lbcLowBase: 0, lbcMedBase: 0, lbcTarget: 0,
-            sliderPct: 0, selectedPacks: [], activeFrais: {}, customFrais: []
+            sliderPct: 0, saturation: "normal", selectedPacks: [], activeFrais: {}, customFrais: []
         };
 
-        /* =========================================================
-           2. UTILITAIRES & MOTEUR DE RECHERCHE SANS ERREUR
-        ========================================================= */
+        function getLiquidityInfo(marque, modele) {
+            const full = `${marque || ""} ${modele || ""}`.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            for (const entry of TOP_SALES_FRANCE) {
+                if (entry.k.every((tok) => full.includes(tok))) return entry;
+            }
+            if (/(zero|energica|bimota|ural|norton|buell|victory|hyosung|leonart|metropolis|mp3\s*500|r1|panigale|street\s*glide|breakout|diavel)/i.test(full)) {
+                return { label: "Écoulement plus lent", tier: "slow", adj: -2 };
+            }
+            return { label: "Demande modérée", tier: "mid", adj: 0 };
+        }
+
         function formatEuro(v) {
             return Math.round(Number(v) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
         }
         function formatKm(v) {
             return Math.round(Number(v) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+        function getPackVetusteFactor(yearVal) {
+            const yr = parseInt(yearVal, 10);
+            if (isNaN(yr)) return 1;
+            const age = Math.max(0, 2026 - yr);
+            const tranches = Math.floor(age / 3);
+            return Math.max(0.4, 1 - tranches * 0.1);
+        }
+        function getPacksTotalDelta() {
+            const factor = getPackVetusteFactor(document.getElementById("inputAnnee")?.value || state.annee);
+            return state.selectedPacks.reduce((s, p) => s + Math.round((p.delta * factor) / 10) * 10, 0);
+        }
+        function loadHistory() {
+            try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); }
+            catch { return []; }
+        }
+        function saveHistoryEntry(entry) {
+            const list = loadHistory().filter((h) => !(h.marque === entry.marque && h.modele === entry.modele && h.annee === entry.annee && h.km === entry.km));
+            list.unshift(entry);
+            try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 10))); } catch {}
+            renderHistory();
+        }
+        function renderHistory() {
+            const el = document.getElementById("historyList");
+            if (!el) return;
+            const list = loadHistory();
+            if (list.length === 0) {
+                el.innerHTML = `<p class="text-xs text-zinc-500 sm:col-span-2 py-2">Aucune estimation enregistrée pour le moment.</p>`;
+                return;
+            }
+            el.innerHTML = "";
+            list.forEach((item) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0a0b0e] border border-zinc-800 hover:border-red-500/60 text-left transition cursor-pointer";
+                btn.innerHTML = `
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-white truncate">${item.marque} ${item.modele}</p>
+                        <p class="text-[11px] text-zinc-400">${item.annee} • ${formatKm(item.km)} km</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-red-400 whitespace-nowrap">${formatEuro(item.net)}</span>
+                `;
+                btn.onclick = () => {
+                    document.getElementById("inputMarque").value = item.marque;
+                    updateModelSuggestions(item.marque);
+                    document.getElementById("inputModele").value = item.modele;
+                    document.getElementById("inputAnnee").value = item.annee;
+                    document.getElementById("inputKm").value = item.km;
+                    state.sliderPct = 0;
+                    document.getElementById("lbcSlider").value = 0;
+                    renderPacks();
+                    runEstimation(false);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                };
+                el.appendChild(btn);
+            });
         }
         function showToast(msg) {
             const el = document.getElementById("toast");
@@ -983,7 +823,6 @@
                     else if (bTokens.some(bt => bt.startsWith(t) || t.startsWith(bt))) score += 1.5;
                 });
                 if (score <= 0) return;
-                // Privilégier la référence la plus proche de l'année demandée
                 if (!isNaN(targetYear)) {
                     const yDiff = Math.abs(row[2] - targetYear);
                     score -= Math.min(2, yDiff * 0.08);
@@ -996,17 +835,12 @@
             const full = `${marque} ${modele}`.toLowerCase();
             const isHarley = /harley|davidson|\b(street\s*glide|road\s*glide|road\s*king|breakout|fat\s*boy|fat\s*bob|low\s*rider|heritage|softail|dyna|electra|pan\s*america|sportster)\b/i.test(full);
             const isClassic = isHarley || /(bonneville|vespa|px|w800|v7|ninet|zephyr|goldwing)/i.test(full);
-
-            let base = 5200;
-            let cc = 600;
-
+            let base = 5200, cc = 600;
             if (isHarley) {
-                // Harley-Davidson utilise des cubic inches (88, 96, 103, 107, 114, 117, 121)
                 if (/\b(117|121|cvo)\b/.test(full)) base = 24500;
                 else if (/\b(114|street\s*glide|road\s*glide|road\s*king|electra|ultra)\b/.test(full)) base = 21500;
                 else if (/\b(107|103|breakout|fat\s*boy|heritage|low\s*rider)\b/.test(full)) base = 17500;
-                else if (/\b(96|88|dyna|softail|v-?rod|pan\s*america)\b/.test(full)) base = 14000;
-                else base = 10500; // Sportster / 883 / 1200 / Nightster
+                else base = 10500;
                 cc = 1200;
             } else {
                 const ccMatch = full.match(/\b(50|125|200|250|300|310|350|400|450|500|530|550|560|600|650|660|675|696|700|750|765|800|821|850|883|900|937|950|1000|1050|1100|1150|1200|1250|1300|1600|1800)\b/);
@@ -1018,12 +852,8 @@
                 else if (cc <= 1050) base = 9200;
                 else base = 12800;
             }
-
             const age = Math.max(0, 2026 - annee);
-            // Décote progressive : plus douce pour les motos de plus de 12 ans (cote plancher)
-            for (let y = 0; y < age; y++) {
-                base *= (y < 5 ? 0.93 : (y < 12 ? 0.955 : 0.985));
-            }
+            for (let y = 0; y < age; y++) base *= (y < 5 ? 0.93 : (y < 12 ? 0.955 : 0.985));
             base -= (km - 15000) * 0.022;
             const floor = isHarley ? 5500 : (isClassic ? Math.max(1800, base * 0.7) : (cc <= 125 ? 750 : 1200));
             return Math.max(floor, Math.round(base / 50) * 50);
@@ -1051,25 +881,49 @@
             if (m.includes("piaggio") || m.includes("vespa")) return PACKS_CATALOG.piaggio_vespa;
             return PACKS_CATALOG.generic;
         }
+        function analyzeKmContext(yr, km) {
+            const y = parseInt(yr, 10), k = parseInt(km, 10);
+            if (isNaN(y) || isNaN(k) || k <= 0) return { shiftBack: 0, ratio: 1, msg: "" };
+            const age = Math.max(1, 2026 - y);
+            const ratio = k / (age * 6000);
+            if (ratio > 1.8) {
+                return {
+                    shiftBack: 2, ratio,
+                    msg: `Kilométrage élevé pour une ${y} (${formatKm(k)} km) → recherche Leboncoin élargie à ${Math.max(1985, y - 2)}–${y} (±5 000 km) pour coller à la vraie concurrence.`
+                };
+            }
+            if (ratio > 1.25) {
+                return {
+                    shiftBack: 1, ratio,
+                    msg: `Kilométrage soutenu pour une ${y} (${formatKm(k)} km) → lien Leboncoin élargi à ${Math.max(1985, y - 1)}–${y} (±5 000 km) pour inclure le millésime précédent.`
+                };
+            }
+            return { shiftBack: 0, ratio, msg: "" };
+        }
         function buildLbcUrl(marque, modele, yr, km, mode = "strict") {
             const q = [marque, modele].filter(Boolean).join(" ");
             let url = "https://www.leboncoin.fr/recherche?category=3&search_in=subject&sort=price&order=asc";
             if (q) url += "&text=" + encodeURIComponent(q);
             if (mode === "all") return url;
-
-            const yearSpan = mode === "wide" ? 3 : 1;
-            const kmSpan = mode === "wide" ? 25000 : 10000;
-            const y = parseInt(yr, 10);
-            if (!isNaN(y)) url += `&regdate=${Math.max(1985, y - yearSpan)}-${Math.min(2026, y + yearSpan)}`;
-            const k = parseInt(km, 10);
-            if (!isNaN(k) && k > 0) url += `&mileage=${Math.max(0, Math.round((k - kmSpan) / 1000) * 1000)}-${Math.round((k + kmSpan) / 1000) * 1000}`;
+            const y = parseInt(yr, 10), k = parseInt(km, 10);
+            if (mode === "wide") {
+                if (!isNaN(y)) url += `&regdate=${Math.max(1985, y - 3)}-${Math.min(2026, y + 3)}`;
+                if (!isNaN(k) && k > 0) url += `&mileage=${Math.max(0, Math.round((k - 25000) / 1000) * 1000)}-${Math.round((k + 25000) / 1000) * 1000}`;
+                return url;
+            }
+            const ctx = analyzeKmContext(yr, km);
+            if (!isNaN(y)) {
+                const yMin = ctx.shiftBack > 0 ? Math.max(1985, y - ctx.shiftBack) : Math.max(1985, y - 1);
+                const yMax = ctx.shiftBack > 0 ? Math.min(2026, y) : Math.min(2026, y + 1);
+                url += `&regdate=${yMin}-${yMax}`;
+            }
+            if (!isNaN(k) && k > 0) {
+                url += `&mileage=${Math.max(0, Math.round((k - 5000) / 1000) * 1000)}-${Math.round((k + 5000) / 1000) * 1000}`;
+            }
             return url;
         }
 
-        /* =========================================================
-           3. ESTIMATION & REPÈRES LEBONCOIN
-        ========================================================= */
-        function runEstimation() {
+        function runEstimation(saveToHistory = true) {
             const marque = document.getElementById("inputMarque").value.trim();
             const modele = document.getElementById("inputModele").value.trim();
             const annee = parseInt(document.getElementById("inputAnnee").value, 10);
@@ -1080,6 +934,12 @@
             }
             state.marque = marque; state.modele = modele; state.annee = annee; state.km = km;
             state.hasEstimated = true;
+
+            const srcLabel = document.getElementById("adsSourceLabel");
+            if (srcLabel) {
+                srcLabel.textContent = "Recherche des 5 vraies annonces LBC en cours...";
+                srcLabel.className = "text-[10px] text-amber-400 mt-0.5 font-semibold";
+            }
 
             const match = findBenchmark(marque, modele, annee);
             let baseLow;
@@ -1092,9 +952,7 @@
                         const age = 2026 - (refYr - y);
                         baseLow *= (age > 12 ? 0.985 : (age > 6 ? 0.955 : 0.935));
                     }
-                } else if (diffYr > 0) {
-                    baseLow *= Math.pow(1.05, diffYr);
-                }
+                } else if (diffYr > 0) baseLow *= Math.pow(1.055, diffYr);
                 baseLow -= (km - refKm) * 0.024;
                 baseLow = Math.max(750, Math.round(baseLow / 50) * 50);
             } else {
@@ -1110,16 +968,62 @@
                 { id: 5, titre: label, annee: annee, km: Math.max(500, km - 6000), prix: Math.round((baseLow * 1.18) / 50) * 50, included: true }
             ].sort((a, b) => a.prix - b.prix);
 
+            renderPacks();
             recalcFromAds();
-            showToast(`Estimation prête : moy. basse ${formatEuro(state.lbcTarget)}`);
 
-            // Popup uniquement pour les recherches très extrêmes (évite les faux positifs)
-            const isExtreme = annee < 2005 || km > 75000;
-            if (isExtreme) {
+            if (saveToHistory) {
+                const packsDelta = getPacksTotalDelta();
+                const totalFrais = Object.values(state.activeFrais).reduce((s, v) => s + v, 0)
+                    + state.customFrais.reduce((s, c) => s + c.amount, 0);
+                const targetResale = Math.max(300, Math.round(state.lbcTarget + packsDelta));
+                const margin = computeBaremeMargin(targetResale);
+                const netClient = Math.max(0, targetResale - margin - totalFrais);
+                saveHistoryEntry({ marque, modele, annee, km, net: netClient, ts: Date.now() });
+            }
+
+            showToast(`Estimation prête : moy. basse ${formatEuro(state.lbcTarget)}`);
+            fetchLiveLbcAds(marque, modele, annee, km);
+
+            if (annee < 2005 || km > 75000) {
                 updateLinks();
                 document.getElementById("lbcWidenModal").classList.remove("hidden");
             }
         }
+
+        async function fetchLiveLbcAds(marque, modele, annee, km) {
+            const srcLabel = document.getElementById("adsSourceLabel");
+            const apiUrl = `https://calculokaz.onrender.com/api/lbc?marque=${encodeURIComponent(marque)}&modele=${encodeURIComponent(modele)}&annee=${encodeURIComponent(annee)}&km=${encodeURIComponent(km)}`;
+            try {
+                const resp = await fetch(apiUrl);
+                if (!resp.ok) throw new Error("HTTP " + resp.status);
+                const data = await resp.json();
+                if (Array.isArray(data.ads) && data.ads.length > 0) {
+                    state.lbcAds = data.ads.slice(0, 5).map((a, idx) => ({
+                        id: idx + 1,
+                        titre: a.titre || `${marque} ${modele}`,
+                        annee: Number(a.annee) || annee,
+                        km: Number(a.km) || km,
+                        prix: Number(a.prix),
+                        url: a.url,
+                        included: true
+                    })).sort((a, b) => a.prix - b.prix);
+                    if (srcLabel) {
+                        srcLabel.textContent = "🟢 En direct depuis Leboncoin (cliquez pour ouvrir l'annonce)";
+                        srcLabel.className = "text-[10px] text-emerald-400 mt-0.5 font-semibold";
+                    }
+                    recalcFromAds();
+                    showToast(`${state.lbcAds.length} vraies annonces LBC chargées !`);
+                    return;
+                }
+            } catch (e) {
+                console.warn("Repli sur le référentiel interne :", e);
+            }
+            if (srcLabel) {
+                srcLabel.textContent = "Repères internes (API en veille ou aucune annonce trouvée)";
+                srcLabel.className = "text-[10px] text-zinc-500 mt-0.5";
+            }
+        }
+
         function recalcFromAds() {
             const active = state.lbcAds.filter((a) => a.included).sort((a, b) => a.prix - b.prix);
             if (active.length === 0) {
@@ -1130,19 +1034,17 @@
                 const avgLow = Math.round(lowSlice.reduce((s, a) => s + a.prix, 0) / lowSlice.length / 10) * 10;
                 const medP = active[Math.floor(active.length / 2)].prix;
                 state.lbcMinBase = minP; state.lbcLowBase = avgLow; state.lbcMedBase = medP;
-                state.lbcTarget = Math.round((avgLow * (1 + state.sliderPct / 100)) / 10) * 10;
+                const satPct = SATURATION_LEVELS[state.saturation]?.pct ?? 0;
+                const liq = getLiquidityInfo(state.marque, state.modele);
+                state.lbcTarget = Math.round((avgLow * (1 + (state.sliderPct + satPct + liq.adj) / 100)) / 10) * 10;
             }
             document.getElementById("inputLbcDirect").value = state.lbcTarget || "";
             renderAdsList();
             renderAll();
         }
 
-        /* =========================================================
-           4. RENDU INTERFACE
-        ========================================================= */
         function initBrandsDatalist() {
-            const dl = document.getElementById("datalistMarques");
-            dl.innerHTML = ALL_BRANDS.map(b => `<option value="${b}">`).join("");
+            document.getElementById("datalistMarques").innerHTML = ALL_BRANDS.map(b => `<option value="${b}">`).join("");
         }
         function updateModelSuggestions(marque) {
             const clean = (marque || "").trim().toLowerCase();
@@ -1161,8 +1063,7 @@
                 btn.textContent = mod;
                 btn.onclick = () => {
                     document.getElementById("inputModele").value = mod;
-                    renderPacks();
-                    updateLinks();
+                    renderPacks(); updateLinks(); renderAll();
                     document.getElementById("inputAnnee").focus();
                 };
                 chips.appendChild(btn);
@@ -1171,21 +1072,31 @@
         function renderPacks() {
             const m = document.getElementById("inputMarque").value;
             const mod = document.getElementById("inputModele").value;
+            const yr = document.getElementById("inputAnnee").value;
+            const factor = getPackVetusteFactor(yr);
+            const vetustePct = Math.round((1 - factor) * 100);
+            const vetusteBadge = document.getElementById("packsVetusteBadge");
+            if (vetusteBadge) {
+                if (vetustePct > 0 && yr) {
+                    vetusteBadge.textContent = `Vétusté -${vetustePct} %`;
+                    vetusteBadge.classList.remove("hidden");
+                } else vetusteBadge.classList.add("hidden");
+            }
             const available = getPacksForVehicle(m, mod);
             document.getElementById("packsBrandHint").textContent = m ? `• ${m}` : "";
             state.selectedPacks = state.selectedPacks.filter((sp) => available.some((a) => a.id === sp.id));
             document.getElementById("btnFullPacks").classList.toggle("hidden", !available.some((p) => p.fullPack));
-
             const grid = document.getElementById("packsChipsGrid");
             grid.innerHTML = "";
             available.forEach((pack) => {
                 const active = state.selectedPacks.some((sp) => sp.id === pack.id);
+                const adjDelta = Math.round((pack.delta * factor) / 10) * 10;
                 const btn = document.createElement("button");
                 btn.type = "button";
                 btn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition cursor-pointer ${
-                    active ? (pack.delta < 0 ? "bg-amber-500/20 border-amber-500 text-amber-200" : "bg-red-600/25 border-red-500 text-white") : "bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-600"
+                    active ? (adjDelta < 0 ? "bg-amber-500/20 border-amber-500 text-amber-200" : "bg-red-600/25 border-red-500 text-white") : "bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-600"
                 }`;
-                btn.innerHTML = `<span>${pack.label}</span><span class="${pack.delta < 0 ? "text-amber-400" : "text-emerald-400"}">${pack.delta >= 0 ? "+" : "-"}${formatEuro(Math.abs(pack.delta))}</span>`;
+                btn.innerHTML = `<span>${pack.label}</span><span class="${adjDelta < 0 ? "text-amber-400" : "text-emerald-400"}">${adjDelta >= 0 ? "+" : "-"}${formatEuro(Math.abs(adjDelta))}</span>`;
                 btn.onclick = () => {
                     if (active) state.selectedPacks = state.selectedPacks.filter((sp) => sp.id !== pack.id);
                     else if (pack.exclusive) state.selectedPacks = [pack];
@@ -1194,7 +1105,7 @@
                 };
                 grid.appendChild(btn);
             });
-            const delta = state.selectedPacks.reduce((s, p) => s + p.delta, 0);
+            const delta = getPacksTotalDelta();
             const badge = document.getElementById("packsBadgeDelta");
             if (state.selectedPacks.length > 0 && delta !== 0) {
                 badge.textContent = `${delta > 0 ? "+ " : "- "}${formatEuro(Math.abs(delta))}`;
@@ -1211,11 +1122,24 @@
                 div.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer transition select-none ${
                     active ? "bg-red-600/15 border-red-600 text-white" : "bg-[#0a0b0e] border-zinc-800 text-zinc-300 hover:border-zinc-600"
                 }`;
-                div.innerHTML = `<span class="text-xs font-bold">${item.label}</span><span class="text-xs font-extrabold ${active ? "text-red-300" : "text-zinc-500"}">${formatEuro(val)}</span>`;
+                div.innerHTML = `
+                    <span class="text-xs font-bold">${item.label}</span>
+                    <button type="button" data-edit-frais="${item.id}" class="text-xs font-extrabold px-1.5 py-0.5 rounded hover:bg-zinc-800/80 transition ${active ? "text-red-300" : "text-zinc-500"}">${formatEuro(val)}</button>
+                `;
                 div.onclick = () => {
                     if (active) delete state.activeFrais[item.id];
                     else state.activeFrais[item.id] = item.amount;
                     renderFrais(); renderAll();
+                };
+                div.querySelector("[data-edit-frais]").onclick = (e) => {
+                    e.stopPropagation();
+                    const saisie = prompt(`Montant pour « ${item.label} » (€) :`, val);
+                    if (saisie === null) return;
+                    const parsed = parseInt(saisie.replace(/[^0-9]/g, ""), 10);
+                    if (!isNaN(parsed) && parsed > 0) {
+                        state.activeFrais[item.id] = parsed;
+                        renderFrais(); renderAll();
+                    }
                 };
                 grid.appendChild(div);
             });
@@ -1239,15 +1163,15 @@
             const badge = document.getElementById("adsCountBadge");
             if (!list || !badge) return;
             if (state.lbcAds.length === 0) {
-                badge.textContent = "0 repère";
-                list.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">Lancez une estimation pour afficher les repères triés par prix croissant.</p>`;
+                badge.textContent = "0 annonce";
+                list.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">Lancez une estimation pour charger les 5 annonces Leboncoin les moins chères.</p>`;
                 return;
             }
             const activeCount = state.lbcAds.filter((a) => a.included).length;
             badge.textContent = `${activeCount}/${state.lbcAds.length} inclus`;
             list.innerHTML = "";
             state.lbcAds.forEach((ad) => {
-                const url = buildLbcUrl(state.marque, state.modele, ad.annee, ad.km);
+                const url = ad.url || buildLbcUrl(state.marque, state.modele, ad.annee, ad.km);
                 const row = document.createElement("div");
                 row.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${
                     ad.included ? "bg-[#0a0b0e] border-zinc-800 hover:border-orange-500/60" : "bg-zinc-950/50 border-zinc-900 opacity-45"
@@ -1271,48 +1195,86 @@
             const mod = document.getElementById("inputModele").value.trim();
             const yr = document.getElementById("inputAnnee").value.trim();
             const km = document.getElementById("inputKm").value.trim();
-
             const urlStrict = buildLbcUrl(m, mod, yr, km, "strict");
             const urlWide = buildLbcUrl(m, mod, yr, km, "wide");
             const urlAll = buildLbcUrl(m, mod, yr, km, "all");
-
             const hasVehicle = Boolean(m && mod);
-            const yearNum = parseInt(yr, 10);
-            const kmNum = parseInt(km, 10);
+            const yearNum = parseInt(yr, 10), kmNum = parseInt(km, 10);
             const autoWiden = hasVehicle && ((!isNaN(yearNum) && yearNum < 2005) || (!isNaN(kmNum) && kmNum > 75000));
-
+            const kmCtx = analyzeKmContext(yr, km);
+            const insightEl = document.getElementById("lbcKmInsight");
+            if (insightEl) {
+                if (hasVehicle && kmCtx.msg && !autoWiden) {
+                    insightEl.textContent = kmCtx.msg;
+                    insightEl.classList.remove("hidden");
+                } else insightEl.classList.add("hidden");
+            }
             const activeUrl = autoWiden ? urlWide : urlStrict;
             const alertBox = document.getElementById("lbcAutoAlert");
             if (alertBox) alertBox.classList.toggle("hidden", !autoWiden);
-
             const lbcPill = document.getElementById("lbcModePill");
             if (lbcPill) {
-                lbcPill.textContent = autoWiden ? "Élargi auto" : "Sain";
+                lbcPill.textContent = autoWiden ? "Élargi auto" : (kmCtx.shiftBack > 0 ? "Millésime élargi" : "Sain");
                 lbcPill.className = autoWiden
                     ? "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30"
-                    : "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+                    : (kmCtx.shiftBack > 0
+                        ? "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                        : "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30");
             }
-
             document.getElementById("linkLbcTop").href = activeUrl;
             const lbcCard = document.getElementById("linkLbcCard");
             lbcCard.href = activeUrl;
-            lbcCard.textContent = autoWiden ? "Ouvrir la recherche élargie ↗" : "Ouvrir la recherche filtrée ↗";
+            lbcCard.textContent = autoWiden ? "Ouvrir la recherche élargie ↗" : (kmCtx.shiftBack > 0 ? "Ouvrir la recherche ajustée ↗" : "Ouvrir la recherche filtrée ↗");
             document.getElementById("linkLbcWide").href = urlWide;
             document.getElementById("linkLbcAll").href = urlAll;
             document.getElementById("modalLbcWide").href = urlWide;
             document.getElementById("modalLbcAll").href = urlAll;
         }
         function renderAll() {
-            const packsDelta = state.selectedPacks.reduce((s, p) => s + p.delta, 0);
+            const packsDelta = getPacksTotalDelta();
             const totalFrais = Object.values(state.activeFrais).reduce((s, v) => s + v, 0)
                 + state.customFrais.reduce((s, c) => s + c.amount, 0);
-
             document.getElementById("badgeTotalFrais").textContent = formatEuro(totalFrais);
             document.getElementById("bdFraisVal").textContent = totalFrais > 0 ? `- ${formatEuro(totalFrais)}` : "0 €";
             document.getElementById("sliderPctLabel").textContent = `${state.sliderPct > 0 ? "+" : ""}${state.sliderPct} %`;
 
+            const mVal = state.marque || document.getElementById("inputMarque").value.trim();
+            const modVal = state.modele || document.getElementById("inputModele").value.trim();
+            const liq = (mVal && modVal) ? getLiquidityInfo(mVal, modVal) : null;
+
+            const heroBubble = document.getElementById("heroDemandBubble");
+            if (heroBubble) {
+                if (liq) {
+                    heroBubble.textContent = liq.label;
+                    heroBubble.classList.remove("hidden");
+                    if (liq.tier === "hot") {
+                        heroBubble.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/40 transition";
+                    } else if (liq.tier === "slow") {
+                        heroBubble.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border bg-red-500/20 text-red-300 border-red-500/40 transition";
+                    } else {
+                        heroBubble.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/35 transition";
+                    }
+                } else {
+                    heroBubble.classList.add("hidden");
+                }
+            }
+
+            const liqBadge = document.getElementById("liquidityBadge");
+            const satHint = document.getElementById("saturationHint");
+            if (liqBadge) {
+                if (liq) {
+                    liqBadge.textContent = liq.tier === "hot" ? `🟢 ${liq.label}` : (liq.tier === "slow" ? `🔴 ${liq.label}` : `🟡 ${liq.label}`);
+                    liqBadge.className = liq.tier === "hot"
+                        ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                        : (liq.tier === "slow" ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30" : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30");
+                } else {
+                    liqBadge.textContent = "Liquidité : —";
+                    liqBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400";
+                }
+            }
+            if (satHint) satHint.textContent = SATURATION_LEVELS[state.saturation]?.label || "";
             if (!state.hasEstimated || state.lbcTarget <= 0) {
-                document.getElementById("heroVehicule").textContent = "Prêt pour l'estimation";
+                document.getElementById("heroVehicule").textContent = (mVal && modVal) ? `${mVal} ${modVal}` : "Prêt pour l'estimation";
                 document.getElementById("heroSub").textContent = "Sélectionnez un véhicule à gauche et cliquez sur Estimer";
                 document.getElementById("heroNetPrice").textContent = "—";
                 document.getElementById("heroMarginPill").textContent = "Marge commerciale : —";
@@ -1329,14 +1291,12 @@
                 updateLinks();
                 return;
             }
-
             const targetResale = Math.max(300, Math.round(state.lbcTarget + packsDelta));
             const margin = computeBaremeMargin(targetResale);
             const pct = Math.round((margin / targetResale) * 1000) / 10;
             const netClient = Math.max(0, targetResale - margin - totalFrais);
             const openOffer = Math.max(0, Math.round((netClient - 250) / 10) * 10);
             const maxOffer = Math.round((netClient + (targetResale >= 9000 ? 350 : 200)) / 10) * 10;
-
             document.getElementById("heroVehicule").textContent = `${state.marque} ${state.modele}`;
             const pTxt = state.selectedPacks.map((p) => p.label).join(" • ");
             document.getElementById("heroSub").textContent = `Année ${state.annee} • ${formatKm(state.km)} km${pTxt ? " • " + pTxt : ""}`;
@@ -1349,34 +1309,26 @@
             document.getElementById("bdMarginLabel").textContent = `Marge commerciale déduite (${pct.toString().replace(".", ",")} %)`;
             document.getElementById("bdMarginVal").textContent = `- ${formatEuro(margin)}`;
             document.getElementById("bdNetVal").textContent = formatEuro(netClient);
-
             const bdPacksRow = document.getElementById("bdPacksRow");
             if (state.selectedPacks.length > 0 && packsDelta !== 0) {
+                const vPct = Math.round((1 - getPackVetusteFactor(state.annee)) * 100);
                 bdPacksRow.classList.remove("hidden");
-                document.getElementById("bdPacksLabel").textContent = `Dont packs (${pTxt})`;
+                document.getElementById("bdPacksLabel").textContent = `Dont packs (${pTxt})${vPct > 0 ? " • vétusté -" + vPct + "%" : ""}`;
                 document.getElementById("bdPacksVal").textContent = `${packsDelta >= 0 ? "+ " : "- "}${formatEuro(Math.abs(packsDelta))}`;
             } else bdPacksRow.classList.add("hidden");
-
             document.getElementById("lbcMinDisplay").textContent = formatEuro(state.lbcMinBase);
             document.getElementById("lbcLowDisplay").textContent = formatEuro(state.lbcTarget);
             document.getElementById("lbcMedDisplay").textContent = formatEuro(state.lbcMedBase);
             updateLinks();
         }
 
-        /* =========================================================
-           5. INITIALISATION & ÉCOUTEURS
-        ========================================================= */
         document.addEventListener("DOMContentLoaded", () => {
-            // Vérification du code PIN (2210)
             const ACCESS_PIN = "2210";
             const lockScreen = document.getElementById("pinLockScreen");
             const pinForm = document.getElementById("pinForm");
             const pinInput = document.getElementById("pinInput");
             const pinError = document.getElementById("pinError");
-
-            if (sessionStorage.getItem("valobike_unlocked") === "1") {
-                if (lockScreen) lockScreen.classList.add("hidden");
-            }
+            if (sessionStorage.getItem("valobike_unlocked") === "1" && lockScreen) lockScreen.classList.add("hidden");
             if (pinForm && pinInput && lockScreen) {
                 pinForm.addEventListener("submit", (e) => {
                     e.preventDefault();
@@ -1386,32 +1338,42 @@
                         if (pinError) pinError.classList.add("hidden");
                     } else {
                         if (pinError) pinError.classList.remove("hidden");
-                        pinInput.value = "";
-                        pinInput.focus();
+                        pinInput.value = ""; pinInput.focus();
                     }
                 });
             }
-
             initBrandsDatalist();
-            renderPacks(); renderFrais(); renderCustomFrais(); renderAdsList(); renderAll();
-
+            renderPacks(); renderFrais(); renderCustomFrais(); renderAdsList(); renderHistory(); renderAll();
             document.querySelectorAll("#quickBrandChips .chip-brand").forEach((btn) => {
                 btn.onclick = () => {
                     const b = btn.dataset.brand;
                     document.getElementById("inputMarque").value = b;
                     document.getElementById("inputModele").value = "";
-                    updateModelSuggestions(b);
-                    renderPacks(); updateLinks();
+                    updateModelSuggestions(b); renderPacks(); updateLinks(); renderAll();
                     document.getElementById("inputModele").focus();
                 };
             });
-
             document.getElementById("inputMarque").addEventListener("input", (e) => {
-                updateModelSuggestions(e.target.value); renderPacks(); updateLinks();
+                updateModelSuggestions(e.target.value); renderPacks(); updateLinks(); renderAll();
             });
-            document.getElementById("inputModele").addEventListener("input", () => { renderPacks(); updateLinks(); });
-            ["inputAnnee", "inputKm"].forEach((id) => document.getElementById(id).addEventListener("input", updateLinks));
-
+            document.getElementById("inputModele").addEventListener("input", () => { renderPacks(); updateLinks(); renderAll(); });
+            document.getElementById("inputAnnee").addEventListener("input", () => { renderPacks(); updateLinks(); renderAll(); });
+            document.getElementById("inputKm").addEventListener("input", updateLinks);
+            ["inputMarque", "inputModele", "inputAnnee", "inputKm"].forEach((id) => {
+                document.getElementById(id).addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") { e.preventDefault(); runEstimation(); }
+                });
+            });
+            const btnLockApp = document.getElementById("btnLockApp");
+            if (btnLockApp && lockScreen && pinInput) {
+                btnLockApp.addEventListener("click", () => {
+                    sessionStorage.removeItem("valobike_unlocked");
+                    pinInput.value = "";
+                    if (pinError) pinError.classList.add("hidden");
+                    lockScreen.classList.remove("hidden");
+                    setTimeout(() => pinInput.focus(), 50);
+                });
+            }
             document.getElementById("btnFullPacks").onclick = () => {
                 const avail = getPacksForVehicle(document.getElementById("inputMarque").value, document.getElementById("inputModele").value);
                 const full = avail.filter((p) => p.fullPack);
@@ -1419,9 +1381,7 @@
                 state.selectedPacks = allChecked ? state.selectedPacks.filter((sp) => !sp.fullPack) : full.slice();
                 renderPacks(); renderAll();
             };
-
-            document.getElementById("btnEstimer").onclick = runEstimation;
-
+            document.getElementById("btnEstimer").onclick = () => runEstimation(true);
             document.getElementById("btnResetForm").onclick = () => {
                 ["inputMarque", "inputModele", "inputAnnee", "inputKm", "inputLbcDirect"].forEach(id => document.getElementById(id).value = "");
                 document.getElementById("lbcSlider").value = 0;
@@ -1429,28 +1389,41 @@
                 updateModelSuggestions(""); renderPacks(); renderAdsList(); renderAll();
                 showToast("Formulaire réinitialisé");
             };
-
+            document.getElementById("btnClearHistory").onclick = () => {
+                localStorage.removeItem(HISTORY_KEY); renderHistory(); showToast("Historique effacé");
+            };
+            document.querySelectorAll("#saturationButtons .sat-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    state.saturation = btn.dataset.sat;
+                    document.querySelectorAll("#saturationButtons .sat-btn").forEach((b) => {
+                        const active = b.dataset.sat === state.saturation;
+                        b.className = `sat-btn py-1.5 px-1.5 rounded-lg border text-[10px] font-bold transition cursor-pointer ${
+                            active ? "bg-red-600/20 border-red-500 text-white" : "bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-600"
+                        }`;
+                    });
+                    recalcFromAds();
+                });
+            });
             document.getElementById("lbcSlider").addEventListener("input", (e) => {
                 state.sliderPct = parseInt(e.target.value, 10) || 0;
                 if (state.lbcLowBase > 0) {
-                    state.lbcTarget = Math.round((state.lbcLowBase * (1 + state.sliderPct / 100)) / 10) * 10;
+                    const satPct = SATURATION_LEVELS[state.saturation]?.pct ?? 0;
+                    const liq = getLiquidityInfo(state.marque, state.modele);
+                    state.lbcTarget = Math.round((state.lbcLowBase * (1 + (state.sliderPct + satPct + liq.adj) / 100)) / 10) * 10;
                     document.getElementById("inputLbcDirect").value = state.lbcTarget;
                 }
                 renderAll();
             });
-
             document.getElementById("inputLbcDirect").addEventListener("input", (e) => {
                 const val = Math.max(0, parseInt(e.target.value, 10) || 0);
                 state.lbcTarget = val;
                 if (val > 0) state.hasEstimated = true;
                 renderAll();
             });
-
             document.getElementById("btnResetFrais").onclick = () => {
                 state.activeFrais = {}; state.customFrais = [];
                 renderFrais(); renderCustomFrais(); renderAll();
             };
-
             document.getElementById("btnAddCustomFrais").onclick = () => {
                 const lbl = document.getElementById("customFraisLabel").value.trim();
                 const amt = parseInt(document.getElementById("customFraisAmount").value, 10) || 0;
@@ -1460,13 +1433,11 @@
                 document.getElementById("customFraisAmount").value = "";
                 renderCustomFrais(); renderAll();
             };
-
             document.getElementById("btnToggleClientMode").onclick = () => {
                 state.clientMode = !state.clientMode;
                 document.body.classList.toggle("client-mode-active", state.clientMode);
                 document.getElementById("labelClientMode").textContent = state.clientMode ? "✓ Mode Client ON" : "👁 Mode Client";
             };
-
             const lbcModal = document.getElementById("lbcWidenModal");
             ["btnCloseLbcModal", "btnCancelLbcModal"].forEach((id) => {
                 document.getElementById(id).addEventListener("click", () => {
@@ -1475,18 +1446,28 @@
                 });
             });
             lbcModal.addEventListener("click", (e) => { if (e.target === lbcModal) lbcModal.classList.add("hidden"); });
-
             document.getElementById("btnCopyWhatsapp").onclick = () => {
                 if (!state.hasEstimated) { showToast("Lancez d'abord une estimation."); return; }
-                const txt = [
+                const packsTxt = state.selectedPacks.map((p) => p.label).join(", ");
+                const fraisItems = [];
+                CONSOMMABLES.forEach((item) => {
+                    if (state.activeFrais[item.id] !== undefined) fraisItems.push(`${item.label} (${formatEuro(state.activeFrais[item.id])})`);
+                });
+                state.customFrais.forEach((c) => fraisItems.push(`${c.label} (${formatEuro(c.amount)})`));
+                const totalFrais = Object.values(state.activeFrais).reduce((s, v) => s + v, 0)
+                    + state.customFrais.reduce((s, c) => s + c.amount, 0);
+                const lines = [
                     `ESTIMATION REPRISE — VALO BIKE`,
-                    `Véhicule : ${state.marque} ${state.modele} (${state.annee} • ${formatKm(state.km)} km)`,
-                    `Offre de reprise nette : ${document.getElementById("heroNetPrice").textContent}`
-                ].join("\n");
+                    `Véhicule : ${state.marque} ${state.modele} (${state.annee} • ${formatKm(state.km)} km)`
+                ];
+                if (packsTxt) lines.push(`Packs / Équipements : ${packsTxt}`);
+                if (fraisItems.length > 0) lines.push(`Frais déduits (${formatEuro(totalFrais)}) : ${fraisItems.join(", ")}`);
+                lines.push(`Offre de reprise nette : ${document.getElementById("heroNetPrice").textContent}`);
+                lines.push(`Offre valable 7 jours sous réserve d'essai et de vérification en atelier.`);
                 const ta = document.createElement("textarea");
-                ta.value = txt; document.body.appendChild(ta); ta.select();
+                ta.value = lines.join("\n"); document.body.appendChild(ta); ta.select();
                 document.execCommand("copy"); document.body.removeChild(ta);
-                showToast("Récapitulatif copié !");
+                showToast("Récapitulatif complet copié !");
             };
         });
     </script>
